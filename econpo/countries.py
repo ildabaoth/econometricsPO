@@ -1,9 +1,9 @@
-"""Latin America country metadata."""
+"""Latin America country metadata (Spanish names)."""
 
 LATAM = {
-    "ARG": "Argentina", "BOL": "Bolivia", "BRA": "Brazil", "CHL": "Chile", "COL": "Colombia",
-    "CRI": "Costa Rica", "DOM": "Dominican Rep.", "ECU": "Ecuador", "GTM": "Guatemala",
-    "HND": "Honduras", "MEX": "Mexico", "NIC": "Nicaragua", "PAN": "Panama", "PER": "Peru",
+    "ARG": "Argentina", "BOL": "Bolivia", "BRA": "Brasil", "CHL": "Chile", "COL": "Colombia",
+    "CRI": "Costa Rica", "DOM": "Rep. Dominicana", "ECU": "Ecuador", "GTM": "Guatemala",
+    "HND": "Honduras", "MEX": "México", "NIC": "Nicaragua", "PAN": "Panamá", "PER": "Perú",
     "PRY": "Paraguay", "SLV": "El Salvador", "URY": "Uruguay", "VEN": "Venezuela",
 }
 LATAM_CODES = list(LATAM)
@@ -15,12 +15,6 @@ PEERS = ["COL", "BRA", "MEX", "CHL", "PER", "ARG"]
 WB_LAC = "LCN"   # Latin America & Caribbean
 WB_OECD = "OED"  # OECD members
 
-FLAGS = {
-    "ARG": "🇦🇷", "BOL": "🇧🇴", "BRA": "🇧🇷", "CHL": "🇨🇱", "COL": "🇨🇴", "CRI": "🇨🇷",
-    "DOM": "🇩🇴", "ECU": "🇪🇨", "GTM": "🇬🇹", "HND": "🇭🇳", "MEX": "🇲🇽", "NIC": "🇳🇮",
-    "PAN": "🇵🇦", "PER": "🇵🇪", "PRY": "🇵🇾", "SLV": "🇸🇻", "URY": "🇺🇾", "VEN": "🇻🇪",
-}
-
 
 def name(iso3: str) -> str:
-    return LATAM.get(iso3, {"LCN": "Latin America", "OED": "OECD"}.get(iso3, iso3))
+    return LATAM.get(iso3, {"LCN": "América Latina", "OED": "OCDE"}.get(iso3, iso3))

@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 {% block content %}
 <section class="hero">
-  <h1>Colombia and Latin America, in charts</h1>
-  <p>Short, data-driven reads built entirely from public sources.</p>
+  <h1>Colombia y América Latina, en gráficos</h1>
+  <p>Lecturas cortas, construidas con datos públicos.</p>
 </section>
-<div class="filters" role="toolbar" aria-label="Filter by topic">
-  <button class="chip active" data-tag="">All</button>
-  {% for t in tags %}<button class="chip" data-tag="{{ t }}">{{ t }}</button>{% endfor %}
+<div class="filters" role="toolbar" aria-label="Filtrar por tema">
+  <button class="chip active" data-tag="">Todos</button>
+  {% for t in tags %}<button class="chip" data-tag="{{ t }}" data-slug="{{ t|lower|replace(' ', '-') }}">{{ t }}</button>{% endfor %}
 </div>
 <section class="grid">
   {% for a in articles %}
@@ -21,12 +21,22 @@
   {% endfor %}
 </section>
 <script>
-  document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('.chip').forEach(x => x.classList.toggle('active', x === b));
+  const chips = document.querySelectorAll('.chip');
+  function applyFilter(b) {
+    chips.forEach(x => x.classList.toggle('active', x === b));
     const t = b.dataset.tag;
-    document.querySelectorAll('.card').forEach(c => {
-      c.hidden = t && !c.dataset.tags.split('|').includes(t);
-    });
+    document.querySelectorAll('.card').forEach(c => { c.hidden = t && !c.dataset.tags.split('|').includes(t); });
+  }
+  chips.forEach(b => b.addEventListener('click', () => {
+    applyFilter(b);
+    history.replaceState(null, '', b.dataset.slug ? '#' + b.dataset.slug : location.pathname);
   }));
+  function fromHash() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    const b = [...chips].find(x => x.dataset.slug === h);
+    applyFilter(b || chips[0]);
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
 </script>
 {% endblock %}

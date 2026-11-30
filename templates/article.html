@@ -6,7 +6,7 @@
   <div class="tags">{{ a.tags|join(' · ') }}</div>
   <h1>{{ a.title }}</h1>
   <p class="deck">{{ a.deck }}</p>
-  <p class="meta">Updated {{ a.updated }}</p>
+  <p class="meta">Actualizado el {{ a.updated }}</p>
   <figure>
     <img src="{{ a.chart }}" alt="{{ a.title }}">
   </figure>
@@ -14,14 +14,14 @@
     {% for p in a.body %}<p>{{ p|safe }}</p>{% endfor %}
   </div>
   <div class="source-box">
-    <strong>Sources:</strong>
+    <strong>Fuentes:</strong>
     {% for name, url in a.sources %}<a href="{{ url }}" rel="noopener">{{ name }}</a>{% if not loop.last %}; {% endif %}{% endfor %}
-    <div class="downloads"><a href="data.csv" download>Download data (CSV)</a><a href="{{ a.chart }}" download>Download chart (PNG)</a></div>
+    <div class="downloads"><a href="data.csv" download>Descargar datos (CSV)</a><a href="{{ a.chart }}" download>Descargar gráfico (PNG)</a></div>
   </div>
 </article>
 {% if more %}
 <section class="more">
-  <h2>More charts</h2>
+  <h2>Más gráficos</h2>
   <div class="grid">
     {% for m in more %}
     <a class="card" href="{{ root }}a/{{ m.slug }}/index.html">

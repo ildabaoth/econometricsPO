@@ -1,28 +1,38 @@
 <!doctype html>
-<html lang="en">
+<html lang="es-CO">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}EconometricsPO{% endblock %}</title>
-  <meta name="description" content="{% block description %}Data-driven charts on Colombia and Latin America, built from public sources.{% endblock %}">
+  <title>{% block title %}EconometricsPO · Colombia y América Latina en gráficos{% endblock %}</title>
+  <meta name="description" content="{% block description %}Gráficos basados en datos públicos sobre la economía de Colombia y América Latina.{% endblock %}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ root }}static/style.css">
 </head>
 <body>
   <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="{{ root }}index.html">Econometrics<span>PO</span></a>
-      <nav><a href="{{ root }}index.html">Charts</a><a href="{{ root }}index.html#sources">Data sources</a></nav>
+    <div class="topbar wrap">
+      <span>{{ today }}</span>
+      <span class="topbar-note">Datos públicos · Actualización semanal</span>
     </div>
+    <div class="masthead wrap">
+      <a class="brand" href="{{ root }}index.html">Econometrics<span>PO</span></a>
+    </div>
+    <nav class="sections" aria-label="Temas">
+      <div class="wrap">
+        {% for t in nav_tags %}<a href="{{ root }}index.html#{{ t|lower|replace(' ', '-') }}">{{ t }}</a>{% endfor %}
+      </div>
+    </nav>
   </header>
   <main class="wrap">{% block content %}{% endblock %}</main>
   <footer class="site-footer">
-    <div class="wrap" id="sources">
-      <h3>Data sources</h3>
-      <p>Every chart is generated from public data: the World Bank's World Development Indicators, the IMF's World
-        Economic Outlook, and Colombia's open-data portal (datos.gov.co). Each article links its sources and offers
-        the underlying data as CSV.</p>
+    <div class="wrap" id="fuentes">
+      <div class="brand brand-footer">Econometrics<span>PO</span></div>
+      <h3>Fuentes de datos</h3>
+      <p>Todos los gráficos se generan a partir de datos públicos: los Indicadores del Desarrollo Mundial del Banco
+        Mundial, las Perspectivas de la Economía Mundial del FMI y el portal de datos abiertos de Colombia
+        (datos.gov.co). Cada artículo enlaza sus fuentes y permite descargar los datos en CSV.</p>
     </div>
   </footer>
 </body>

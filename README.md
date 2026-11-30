@@ -1,6 +1,8 @@
 # EconometricsPO
 
 Data-driven charts and short articles on Colombia and Latin America, built only from public data.
+The site and charts are in Spanish (Colombian number format: `3.498,46`, `5,1%`; helpers in `econpo/es.py`),
+with a look modelled on portafolio.co: teal/navy palette, Noto Serif headlines, Open Sans text.
 
 ## Quick start
 

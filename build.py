@@ -8,14 +8,16 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import shutil
 import sys
 import traceback
+from collections import Counter
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from econpo import articles, sources
+from econpo import articles, es, sources
 
 ROOT = Path(__file__).resolve().parent
 SITE = ROOT / "site"
@@ -31,6 +33,8 @@ def main() -> int:
     sources.REFRESH = args.refresh
 
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape())
+    if not args.only:  # full build: drop pages of renamed or removed articles
+        shutil.rmtree(SITE / "a", ignore_errors=True)
     tmp = SITE / "_tmp"
     built, failed = [], []
     for fn in articles.BUILDERS:
@@ -56,14 +60,17 @@ def main() -> int:
 
     if not args.only:  # pages need the full article list
         shutil.copytree(ROOT / "static", SITE / "static", dirs_exist_ok=True)
+        counts = Counter(t for a in built for t in a.tags)
+        common = {"today": es.fecha(dt.date.today()).capitalize(),
+                  "nav_tags": [t for t, _ in counts.most_common() if t != "Colombia"][:6]}
         for art in built:
             more = [a for a in built if a is not art and set(a.tags) & set(art.tags) - {"Colombia"}][:3]
             more += [a for a in built if a is not art and a not in more][: 3 - len(more)]
-            html = env.get_template("article.html").render(a=art, more=more, root="../../")
+            html = env.get_template("article.html").render(a=art, more=more, root="../../", **common)
             (SITE / "a" / art.slug / "index.html").write_text(html, encoding="utf-8")
-        tags = sorted({t for a in built for t in a.tags})
-        (SITE / "index.html").write_text(env.get_template("index.html").render(articles=built, tags=tags, root=""),
-                                         encoding="utf-8")
+        tags = sorted(counts)
+        (SITE / "index.html").write_text(
+            env.get_template("index.html").render(articles=built, tags=tags, root="", **common), encoding="utf-8")
     print(f"\nBuilt {len(built)} article(s)" + (f", FAILED: {', '.join(failed)}" if failed else ""))
     if failed and args.allow_failures and built:
         print(f"::warning::Articles failed to build: {', '.join(failed)}")
