@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% import "_cards.html" as cards with context %}
+{% block title %}Planes · Grupo P{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="eyebrow">Planes</div>
+  <h1>Elija cómo participar</h1>
+  <p>Tres planes según el tamaño de su empresa y lo que busca del club. Todos incluyen las infografías, los foros y los eventos virtuales.</p>
+</section>
+<div class="plan-grid">{% for p in planes %}{{ cards.plan_card(p) }}{% endfor %}</div>
+<section class="block founders">
+  <div><h3>Socios fundadores</h3><p>Las primeras 30 empresas tendrán condiciones especiales durante el primer año a cambio de ayudarnos a definir el club con su opinión.</p></div>
+</section>
+<section class="block join" id="solicitud">
+  <h2>Solicitar membresía</h2>
+  <p class="muted">Cuéntenos de su empresa y le contactaremos para conversar sobre el plan adecuado.</p>
+  <div class="notice">Prototipo: este formulario no envía ni guarda ningún dato.</div>
+  <form class="join-form" onsubmit="event.preventDefault(); this.querySelector('.proto-msg').hidden = false;">
+    <label>Empresa<input type="text" name="empresa" autocomplete="organization"></label>
+    <label>Sector<select name="sector">
+      <option>Petróleo y gas</option><option>Energía y renovables</option><option>Comercio y retail</option>
+      <option>Agroindustria</option><option>Manufactura</option><option>Tecnología y servicios</option><option>Otro</option>
+    </select></label>
+    <label>Número de empleados<select name="empleados"><option>1 a 10</option><option>11 a 50</option><option>51 a 200</option><option>Más de 200</option></select></label>
+    <label>Plan de interés<select name="plan" id="plan-select">{% for p in planes %}<option>{{ p.nombre }}</option>{% endfor %}</select></label>
+    <button class="btn" type="submit">Enviar solicitud</button>
+    <p class="fine proto-msg" hidden>Prototipo: la solicitud no se envió. En la versión final llegará al equipo comercial de Grupo P.</p>
+  </form>
+</section>
+<script>
+  const plan = new URLSearchParams(location.search).get('plan');
+  if (plan) document.getElementById('plan-select').value = plan;
+</script>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Barómetro · Grupo P{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="eyebrow">Barómetro Grupo P · {{ b.trimestre }}</div>
+  <h1>Lo que piensan y planean las empresas socias</h1>
+  <p>Cada trimestre, los socios responden una encuesta de diez preguntas sobre ventas, empleo, precios, financiación y preocupaciones. Los resultados completos son exclusivos para socios; algunas cifras se publican como adelanto.</p>
+  <div class="notice">Prototipo: los resultados de esta página son ilustrativos ({{ b.empresas }} empresas simuladas). No corresponden a una encuesta real.</div>
+</section>
+<div class="stat-row">
+  {% for t in b.titulares %}<div class="stat-tile"><span class="big">{{ t.valor }}</span><span>{{ t.texto }}</span></div>{% endfor %}
+</div>
+<section class="chart-pair">
+  <figure><img src="{{ charts.expectativas }}" alt="Balance de expectativas de ventas por sector"></figure>
+  <figure><img src="{{ charts.preocupaciones }}" alt="Principales preocupaciones de las empresas"></figure>
+</section>
+<section class="block how-grid">
+  <div><h3>1. Encuesta corta</h3><p>Diez preguntas, cinco minutos, en línea. Las respuestas individuales nunca se publican.</p></div>
+  <div><h3>2. Resultados por sector</h3><p>Los socios reciben los resultados completos de su sector y de la economía.</p></div>
+  <div><h3>3. Su posición</h3><p>Con el plan Empresarial, cada empresa ve cómo se compara con sus pares en el <a href="../benchmarking/index.html">benchmarking</a>.</p></div>
+</section>
+{% endblock %}

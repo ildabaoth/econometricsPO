@@ -15,7 +15,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import matplotlib.ticker as mticker  # noqa: E402
 import matplotlib.transforms as mtransforms  # noqa: E402
 
-BRAND = "EconometricsPO"
+BRAND = "Grupo P"
 
 BG = "#FFFFFF"
 INK = "#111111"

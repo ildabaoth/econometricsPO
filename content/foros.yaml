@@ -1,0 +1,121 @@
+# Prototype content: members, companies and counts are FICTITIOUS.
+
+categorias:
+  - {slug: petroleo-gas, nombre: Petróleo y gas, tipo: Sector, descripcion: "Proveedores de servicios, contratistas y operadores", hilos: 34, mensajes: 212}
+  - {slug: energia, nombre: Energía y renovables, tipo: Sector, descripcion: "Generación, eficiencia energética y autogeneración", hilos: 41, mensajes: 287}
+  - {slug: comercio, nombre: Comercio y retail, tipo: Sector, descripcion: "Tiendas, cadenas, comercio electrónico y logística", hilos: 58, mensajes: 403}
+  - {slug: agro, nombre: Agroindustria, tipo: Sector, descripcion: "Café, alimentos, flores y cadenas agrícolas", hilos: 29, mensajes: 176}
+  - {slug: manufactura, nombre: Manufactura, tipo: Sector, descripcion: "Industria, metalmecánica, textiles y empaques", hilos: 37, mensajes: 241}
+  - {slug: tecnologia, nombre: Tecnología y servicios, tipo: Sector, descripcion: "Software, servicios profesionales y consultoría", hilos: 45, mensajes: 298}
+  - {slug: exportaciones, nombre: Exportaciones, tipo: Tema, descripcion: "Mercados, certificaciones, logística y cobro", hilos: 26, mensajes: 188}
+  - {slug: financiacion, nombre: Financiación y banca, tipo: Tema, descripcion: "Crédito, factoring, inversión y flujo de caja", hilos: 31, mensajes: 225}
+  - {slug: talento, nombre: Talento y empleo, tipo: Tema, descripcion: "Contratación, formación y retención", hilos: 22, mensajes: 139}
+  - {slug: impuestos, nombre: Impuestos y regulación, tipo: Tema, descripcion: "Reformas, facturación electrónica y trámites", hilos: 39, mensajes: 312}
+
+hilos:
+  - slug: factoring-flujo-de-caja
+    categoria: financiacion
+    titulo: Experiencias con factoring para mejorar el flujo de caja
+    fecha: 2026-11-27
+    vistas: 312
+    mensajes:
+      - autor: Diana P.
+        empresa: Metalmecánica del Valle
+        cargo: Gerente financiera
+        fecha: 2026-11-27
+        texto: Nuestros clientes grandes pagan a 90 días y eso nos tiene apretados. ¿Alguien ha usado factoring con facturas electrónicas? ¿Qué tasas efectivas les han dado y qué tan rápido desembolsan?
+      - autor: Camilo R.
+        empresa: Andes Logística Integral
+        cargo: Director administrativo
+        fecha: 2026-11-27
+        texto: Lo usamos hace un año. El desembolso es de uno o dos días cuando el pagador ya está aprobado en la plataforma. Mi consejo es comparar el costo total, no solo la tasa, porque algunas cobran comisiones por cada factura.
+      - autor: Sofía M.
+        empresa: Nodo Software
+        cargo: Gerente general
+        fecha: 2026-11-28
+        texto: Ojo con la concentración. Nosotros dependíamos de dos pagadores y la plataforma limitó el cupo. Valdría la pena pedir este tema para el desayuno de financiación de enero.
+      - autor: Equipo Grupo P
+        empresa: Moderación
+        cargo: Moderador
+        fecha: 2026-11-28
+        texto: Buena idea. Lo incluimos en la agenda del desayuno del 21 de enero en Bogotá, con una plataforma de factoring en el panel.
+  - slug: certificaciones-exportar-eeuu
+    categoria: exportaciones
+    titulo: "Primer envío a EE. UU.: ¿qué certificaciones les pidieron?"
+    fecha: 2026-11-25
+    vistas: 248
+    mensajes:
+      - autor: Jorge L.
+        empresa: Café Alto Huila Exportadores
+        cargo: Gerente comercial
+        fecha: 2026-11-25
+        texto: Estamos por cerrar el primer contrato con un tostador en Miami. Además del registro de la planta ante la FDA, ¿qué otros requisitos les han pedido los compradores?
+      - autor: Paula V.
+        empresa: Mercado Verde Tiendas
+        cargo: Jefa de compras
+        fecha: 2026-11-26
+        texto: Desde el lado del comprador, casi siempre pedimos una certificación de inocuidad y trazabilidad por lote. Si además tienen un sello de comercio justo u orgánico, se abre la puerta a precios mejores.
+      - autor: Jorge L.
+        empresa: Café Alto Huila Exportadores
+        cargo: Gerente comercial
+        fecha: 2026-11-26
+        texto: Gracias. Me inscribí en la masterclass de exportaciones de marzo para profundizar.
+  - slug: autogeneracion-solar-conexion
+    categoria: energia
+    titulo: "Autogeneración solar en planta: ¿cuánto tardó la conexión con el operador de red?"
+    fecha: 2026-11-22
+    vistas: 401
+    mensajes:
+      - autor: Hernán G.
+        empresa: Textiles Montaña
+        cargo: Gerente de planta
+        fecha: 2026-11-22
+        texto: Queremos instalar 300 kW en el techo de la planta. ¿Cuánto les tomó el trámite de conexión con el operador de red y qué documentos fueron los más demorados?
+      - autor: Ricardo B.
+        empresa: Solar Caribe Energía
+        cargo: Gerente general
+        fecha: 2026-11-23
+        texto: En nuestros proyectos ha variado entre tres y seis meses según el operador. Lo que más demora es el estudio de conexión. Recomiendo radicar todo completo desde el principio y hacer seguimiento semanal.
+  - slug: errores-nomina-electronica
+    categoria: impuestos
+    titulo: "Nómina electrónica: los errores más comunes en las validaciones"
+    fecha: 2026-11-19
+    vistas: 287
+    mensajes:
+      - autor: Andrea C.
+        empresa: Servicios Petroleros del Meta
+        cargo: Contadora
+        fecha: 2026-11-19
+        texto: Seguimos teniendo rechazos en las notas de ajuste. ¿A alguien más le pasa con las novedades de incapacidades?
+      - autor: Martín S.
+        empresa: Nodo Software
+        cargo: Líder de producto
+        fecha: 2026-11-20
+        texto: Es un caso frecuente. Casi siempre es un problema con las fechas de inicio y fin de la novedad. Si les sirve, pueden pedir una hora con el experto tributario del club para revisar sus casos.
+  - slug: erp-pymes-50-200
+    categoria: tecnologia
+    titulo: ¿Qué ERP usan las empresas de 50 a 200 empleados?
+    fecha: 2026-11-15
+    vistas: 356
+    mensajes:
+      - autor: Natalia O.
+        empresa: Mercado Verde Tiendas
+        cargo: Gerente de operaciones
+        fecha: 2026-11-15
+        texto: Ya superamos las hojas de cálculo. Buscamos un ERP con inventarios por tienda y facturación electrónica. ¿Qué tal ha sido su experiencia de implementación?
+      - autor: Diana P.
+        empresa: Metalmecánica del Valle
+        cargo: Gerente financiera
+        fecha: 2026-11-16
+        texto: Lo más importante para nosotros fue la calidad del soporte local, más que las funciones. La implementación tomó cuatro meses y el mayor esfuerzo fue limpiar los datos maestros.
+  - slug: auditorias-hse-operadores
+    categoria: petroleo-gas
+    titulo: Cómo prepararse para las auditorías HSE de los operadores
+    fecha: 2026-11-12
+    vistas: 198
+    mensajes:
+      - autor: Luis F.
+        empresa: Servicios Petroleros del Meta
+        cargo: Coordinador HSE
+        fecha: 2026-11-12
+        texto: Comparto la lista de chequeo que usamos antes de cada auditoría. Lo que más nos han observado es la vigencia de los certificados de los trabajadores en alturas y en espacios confinados.

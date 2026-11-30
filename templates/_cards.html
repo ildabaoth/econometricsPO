@@ -1,0 +1,55 @@
+{# Reusable cards. Import with: {% import "_cards.html" as cards with context %} #}
+
+{% macro info_card(a) -%}
+<a class="card" href="{{ root }}a/{{ a.slug }}/index.html" data-tags="{{ a.tags|join('|') }}">
+  <img src="{{ root }}a/{{ a.slug }}/{{ a.chart }}" alt="{{ a.title }}" loading="lazy">
+  <div class="card-body">
+    <div class="tags">{{ a.tags|join(' · ') }}</div>
+    <h3>{{ a.title }}</h3>
+    <p>{{ a.deck }}</p>
+  </div>
+</a>
+{%- endmacro %}
+
+{% macro event_card(e) -%}
+<a class="event-card" href="{{ root }}eventos/{{ e.slug }}/index.html" data-tipo="{{ e.tipo }}">
+  <div class="date-badge"><span class="d">{{ e.fecha|dia }}</span><span class="m">{{ e.fecha|mes }}</span></div>
+  <div>
+    <div class="tags">{{ e.tipo }} · {{ e.lugar }}</div>
+    <h3>{{ e.titulo }}</h3>
+    <p class="muted">{{ e.hora }} · {{ e.sectores }}</p>
+  </div>
+</a>
+{%- endmacro %}
+
+{% macro thread_row(t) -%}
+<a class="thread-row" href="{{ root }}foros/{{ t.slug }}/index.html" data-cat="{{ t.categoria }}">
+  <div class="thread-main">
+    <span class="pill">{{ t.cat.nombre }}</span>
+    <h3>{{ t.titulo }}</h3>
+    <p class="muted">{{ t.mensajes[0].autor }} · {{ t.mensajes[0].empresa }} · {{ t.fecha|fecha }}</p>
+  </div>
+  <div class="thread-stats"><strong>{{ t.mensajes|length - 1 }}</strong><span>respuestas</span></div>
+  <div class="thread-stats"><strong>{{ t.vistas }}</strong><span>vistas</span></div>
+</a>
+{%- endmacro %}
+
+{% macro story_card(h) -%}
+<a class="story-card" href="{{ root }}socios/{{ h.slug }}/index.html">
+  <div class="sponsored">Contenido de socio</div>
+  <h3>{{ h.titulo }}</h3>
+  <p>{{ h.entradilla }}</p>
+  <p class="muted">{{ h.emp.nombre }} · {{ h.emp.ciudad }}</p>
+</a>
+{%- endmacro %}
+
+{% macro plan_card(p) -%}
+<div class="plan-card{% if p.destacado %} featured{% endif %}">
+  {% if p.destacado %}<div class="plan-flag">Recomendado</div>{% endif %}
+  <h3>{{ p.nombre }}</h3>
+  <p class="muted">{{ p.para }}</p>
+  <div class="plan-price">Precio por definir</div>
+  <ul class="checks">{% for i in p.incluye %}<li>{{ i }}</li>{% endfor %}</ul>
+  <a class="btn{% if not p.destacado %} btn-outline{% endif %}" href="{{ root }}planes/index.html?plan={{ p.nombre }}#solicitud">Solicitar {{ p.nombre }}</a>
+</div>
+{%- endmacro %}

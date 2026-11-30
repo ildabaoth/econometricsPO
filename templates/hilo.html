@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ t.titulo }} · Foros · Grupo P{% endblock %}
+{% block content %}
+<article class="thread">
+  <a class="back" href="{{ root }}foros/index.html">← Foros</a>
+  <span class="pill">{{ t.cat.nombre }}</span>
+  <h1>{{ t.titulo }}</h1>
+  <p class="muted">{{ t.mensajes|length }} mensajes · {{ t.vistas }} vistas · Conversación ficticia (prototipo)</p>
+  {% for m in t.mensajes %}
+  <div class="post{% if m.cargo == 'Moderador' %} mod{% endif %}">
+    <div class="avatar">{{ m.autor[0] }}</div>
+    <div class="post-body">
+      <div class="post-meta"><strong>{{ m.autor }}</strong> <span class="muted">{{ m.cargo }} · {{ m.empresa }} · {{ m.fecha|fecha }}</span></div>
+      <p>{{ m.texto }}</p>
+    </div>
+  </div>
+  {% endfor %}
+  <div class="reply-box">
+    <textarea rows="3" placeholder="Escriba su respuesta…" aria-label="Respuesta"></textarea>
+    <button class="btn proto-action" type="button">Responder</button>
+    <p class="fine proto-msg" hidden>Prototipo: responder estará disponible en la versión con inicio de sesión.</p>
+  </div>
+</article>
+<script>
+  document.querySelector('.proto-action').addEventListener('click', () => {
+    document.querySelector('.proto-msg').hidden = false;
+  });
+</script>
+{% endblock %}

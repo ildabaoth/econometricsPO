@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Expertos · Grupo P{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="eyebrow">Horas con expertos</div>
+  <h1>Pregúntele a un experto</h1>
+  <p>Sesiones de 30 minutos con especialistas de firmas aliadas para resolver dudas puntuales de su empresa. Incluidas en los planes Empresarial (2 al año) y Aliado.</p>
+  <div class="notice">Prototipo: los expertos y las firmas aliadas son ficticios.</div>
+</section>
+<section class="expert-grid">
+  {% for x in expertos %}
+  <div class="expert">
+    <div class="tags">{{ x.tema }}</div>
+    <div class="company-head"><div class="avatar">{{ x.nombre[0] }}</div><div><h3>{{ x.nombre }}</h3><span class="muted">{{ x.perfil }}</span></div></div>
+    <p class="fine">{{ x.aliado }}</p>
+    <div class="slots">{% for s in x.franjas %}<button class="slot proto-action" type="button">{{ s }}</button>{% endfor %}</div>
+    <p class="fine proto-msg" hidden>Prototipo: la reserva de citas todavía no está activa.</p>
+  </div>
+  {% endfor %}
+</section>
+<script>
+  document.querySelectorAll('.proto-action').forEach(b => b.addEventListener('click', () => {
+    b.closest('.expert').querySelector('.proto-msg').hidden = false;
+  }));
+</script>
+{% endblock %}

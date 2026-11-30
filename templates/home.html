@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% import "_cards.html" as cards with context %}
+{% block content %}
+<section class="home-hero">
+  <div class="hero-copy">
+    <div class="eyebrow">Club empresarial · Datos · Comunidad</div>
+    <h1>El club de las empresas que deciden con datos</h1>
+    <p class="lead">Infografías y benchmarks de su sector, foros con sus pares, eventos con quienes mueven la economía y visibilidad para su empresa. Para pequeñas y medianas empresas de Colombia.</p>
+    <div class="cta-row">
+      <a class="btn" href="planes/index.html">Conozca los planes</a>
+      <a class="btn btn-outline" href="infografias/index.html">Ver infografías</a>
+    </div>
+  </div>
+  <aside class="hero-panel">
+    <div class="panel-label">Barómetro Grupo P · {{ barometro.trimestre }}</div>
+    {% for t in barometro.titulares %}
+    <div class="hero-stat"><span class="big">{{ t.valor }}</span><span>{{ t.texto }}</span></div>
+    {% endfor %}
+    <a class="link-arrow" href="barometro/index.html">Ver el Barómetro completo</a>
+    <p class="fine">Cifras ilustrativas del prototipo.</p>
+  </aside>
+</section>
+
+<section class="block">
+  <div class="block-head"><h2>Lo que recibe como socio</h2></div>
+  <div class="benefits">
+    <a class="benefit" href="infografias/index.html"><span class="b-ico">📊</span><h3>Infografías de su sector</h3><p>Gráficos claros con datos públicos, listos para presentaciones y redes.</p></a>
+    <a class="benefit" href="barometro/index.html"><span class="b-ico">🧭</span><h3>Barómetro trimestral</h3><p>Lo que piensan y planean cientos de empresas como la suya.</p></a>
+    <a class="benefit" href="benchmarking/index.html"><span class="b-ico">📐</span><h3>Benchmarking</h3><p>Compare sus indicadores con los de su sector, de forma anónima.</p></a>
+    <a class="benefit" href="foros/index.html"><span class="b-ico">💬</span><h3>Foros por sector</h3><p>Resuelva dudas con pares que enfrentan los mismos retos.</p></a>
+    <a class="benefit" href="eventos/index.html"><span class="b-ico">🎤</span><h3>Eventos y think tanks</h3><p>Encuentros virtuales y presenciales, ruedas de negocios y mesas de trabajo.</p></a>
+    <a class="benefit" href="socios/index.html"><span class="b-ico">📰</span><h3>Visibilidad</h3><p>Historias de su empresa, publicadas y señaladas como contenido de socio.</p></a>
+    <a class="benefit" href="socios/index.html#directorio"><span class="b-ico">🤝</span><h3>Conexiones de negocio</h3><p>Un directorio de socios con lo que cada empresa ofrece y busca.</p></a>
+    <a class="benefit" href="expertos/index.html"><span class="b-ico">🧑‍💼</span><h3>Horas con expertos</h3><p>Asesoría tributaria, laboral, financiera y de comercio exterior.</p></a>
+  </div>
+</section>
+
+<section class="block">
+  <div class="block-head"><h2>Infografías recientes</h2><a class="link-arrow" href="infografias/index.html">Todas las infografías</a></div>
+  <div class="grid">{% for a in infos %}{{ cards.info_card(a) }}{% endfor %}</div>
+</section>
+
+<section class="block two-col">
+  <div>
+    <div class="block-head"><h2>Próximos eventos</h2><a class="link-arrow" href="eventos/index.html">Agenda completa</a></div>
+    <div class="event-list">{% for e in eventos %}{{ cards.event_card(e) }}{% endfor %}</div>
+  </div>
+  <div>
+    <div class="block-head"><h2>En los foros</h2><a class="link-arrow" href="foros/index.html">Ir a los foros</a></div>
+    <div class="thread-list compact">{% for t in hilos %}{{ cards.thread_row(t) }}{% endfor %}</div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="block-head"><h2>Historias de socios</h2><a class="link-arrow" href="socios/index.html">Más historias</a></div>
+  <div class="story-grid">{% for h in historias %}{{ cards.story_card(h) }}{% endfor %}</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><h2>Planes</h2><a class="link-arrow" href="planes/index.html">Comparar planes</a></div>
+  <div class="plan-grid">{% for p in planes %}{{ cards.plan_card(p) }}{% endfor %}</div>
+  <div class="founders">
+    <div><h3>Socios fundadores</h3><p>Las primeras 30 empresas tendrán condiciones especiales a cambio de ayudarnos a dar forma al club.</p></div>
+    <a class="btn" href="planes/index.html#solicitud">Quiero ser socio fundador</a>
+  </div>
+</section>
+{% endblock %}

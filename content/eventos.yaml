@@ -1,0 +1,99 @@
+# Prototype content: speakers are FICTITIOUS.
+
+eventos:
+  - slug: perspectivas-2027
+    titulo: "Perspectivas 2027: economía, dólar y tasas de interés"
+    tipo: Virtual
+    fecha: 2026-12-10
+    hora: 8:00 a. m.
+    lugar: Transmisión en vivo
+    sectores: Todos los sectores
+    plan: Esencial
+    resumen: Qué esperar del crecimiento, la inflación, la tasa de cambio y las tasas de interés en 2027, y cómo traducirlo en el presupuesto de una pyme.
+    agenda:
+      - "8:00 · Panorama macro 2027: crecimiento, inflación y tasas"
+      - "8:30 · El dólar: escenarios y estrategias de cobertura para pymes"
+      - "9:00 · Resultados del Barómetro Grupo P del cuarto trimestre"
+      - "9:20 · Preguntas de los socios"
+    ponentes:
+      - {nombre: Laura Méndez, cargo: Economista jefe invitada}
+      - {nombre: Andrés Quintero, cargo: Director de tesorería de un banco aliado}
+  - slug: desayuno-financiacion-bogota
+    titulo: "Desayuno de socios en Bogotá: cómo financiar el crecimiento de una pyme"
+    tipo: Presencial
+    fecha: 2027-01-21
+    hora: 7:30 a. m.
+    lugar: Bogotá
+    sectores: Todos los sectores
+    plan: Empresarial
+    resumen: Bancos, fondos y plataformas de factoring explican sus productos para pymes, y tres socios cuentan su experiencia.
+    agenda:
+      - "7:30 · Desayuno y conexiones entre socios"
+      - "8:00 · Panel: crédito bancario, factoring y fondos de deuda"
+      - "8:45 · Casos de socios: qué funcionó y qué no"
+      - "9:30 · Reuniones uno a uno con los aliados financieros"
+    ponentes:
+      - {nombre: Catalina Ríos, cargo: Gerente de banca pyme}
+      - {nombre: Felipe Arango, cargo: Fundador de una plataforma de factoring}
+  - slug: think-tank-transicion-energetica
+    titulo: "Think tank: la transición energética vista desde las pymes"
+    tipo: Think tank
+    fecha: 2027-02-04
+    hora: 2:00 p. m.
+    lugar: Barranquilla
+    sectores: Energía · Petróleo y gas
+    plan: Aliado
+    resumen: Sesión cerrada para socios de energía y petróleo y gas. Las conclusiones se publicarán en un documento de posición dirigido al Gobierno.
+    agenda:
+      - "2:00 · Diagnóstico: riesgos y oportunidades para los proveedores del sector"
+      - "2:45 · Mesas de trabajo por subsector"
+      - "4:00 · Acuerdos para el documento de posición"
+    ponentes:
+      - {nombre: Mónica Salazar, cargo: Moderadora, exviceministra invitada}
+    nota: Sesión bajo la regla de Chatham House. No se discuten precios ni estrategias comerciales individuales.
+  - slug: rueda-negocios-medellin
+    titulo: "Rueda de negocios Grupo P: proveedores para el comercio"
+    tipo: Presencial
+    fecha: 2027-02-25
+    hora: 9:00 a. m.
+    lugar: Medellín
+    sectores: Comercio y retail · Manufactura · Agroindustria
+    plan: Empresarial
+    resumen: Citas de negocios de 20 minutos entre cadenas de comercio y proveedores socios, agendadas con anticipación según lo que cada empresa ofrece y busca.
+    agenda:
+      - "9:00 · Bienvenida y reglas de la rueda"
+      - "9:30 · Bloque 1 de citas"
+      - "11:30 · Bloque 2 de citas"
+      - "1:00 · Almuerzo de cierre"
+    ponentes: []
+  - slug: masterclass-exportar
+    titulo: "Masterclass: cómo exportar a Estados Unidos y Centroamérica"
+    tipo: Virtual
+    fecha: 2027-03-11
+    hora: 10:00 a. m.
+    lugar: Transmisión en vivo
+    sectores: Todos los sectores
+    plan: Esencial
+    resumen: Requisitos, certificaciones, logística y cobro de una primera exportación, con ejemplos de socios que ya exportan.
+    agenda:
+      - "10:00 · Del primer cliente al primer envío: pasos y costos"
+      - "10:40 · Certificaciones más pedidas en EE. UU. y Centroamérica"
+      - "11:10 · Cómo cobrar sin riesgo: cartas de crédito y seguros"
+    ponentes:
+      - {nombre: Juliana Torres, cargo: Asesora en comercio exterior}
+  - slug: foro-anual-2027
+    titulo: Foro anual Grupo P 2027
+    tipo: Presencial
+    fecha: 2027-04-22
+    hora: 8:00 a. m.
+    lugar: Bogotá
+    sectores: Todos los sectores
+    plan: Empresarial
+    resumen: El encuentro anual de los socios, con la presentación del informe anual del Barómetro, paneles por sector y la entrega de reconocimientos.
+    agenda:
+      - "8:00 · Informe anual del Barómetro Grupo P"
+      - "9:30 · Paneles sectoriales en paralelo"
+      - "12:00 · Almuerzo de socios"
+      - "2:00 · Conversación central: el país que viene"
+    ponentes:
+      - {nombre: Por confirmar, cargo: Invitados nacionales e internacionales}

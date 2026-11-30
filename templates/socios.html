@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% import "_cards.html" as cards with context %}
+{% block title %}Socios · Grupo P{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="eyebrow">Socios</div>
+  <h1>Las empresas del club</h1>
+  <p>Historias de socios publicadas como contenido de socio, y un directorio para encontrar clientes, proveedores y aliados entre las empresas del club.</p>
+  <div class="notice">Prototipo: todas las empresas de esta página son ficticias.</div>
+</section>
+<section class="block">
+  <div class="block-head"><h2>Historias de socios</h2></div>
+  <div class="story-grid">{% for h in historias %}{{ cards.story_card(h) }}{% endfor %}</div>
+  <p class="fine">Las historias de socios son contenido pagado incluido en el plan Aliado. Se señalan siempre como tal y están separadas del contenido editorial.</p>
+</section>
+<section class="block" id="directorio">
+  <div class="block-head"><h2>Directorio de socios</h2></div>
+  <div class="filters" role="toolbar" aria-label="Filtrar por sector">
+    <button class="chip active" data-sector="">Todos</button>
+    {% for s in sectores %}<button class="chip" data-sector="{{ s }}">{{ s }}</button>{% endfor %}
+  </div>
+  <div class="directory">
+    {% for c in empresas %}
+    <div class="company" data-sector="{{ c.sector }}">
+      <div class="company-head"><div class="avatar square">{{ c.nombre[0] }}</div><div><h3>{{ c.nombre }}</h3><span class="muted">{{ c.sector }} · {{ c.ciudad }} · {{ c.tamano }}</span></div></div>
+      <p>{{ c.descripcion }}</p>
+      <dl class="offer">
+        <dt>Ofrece</dt><dd>{{ c.ofrece }}</dd>
+        <dt>Busca</dt><dd>{{ c.busca }}</dd>
+      </dl>
+      <button class="btn btn-small btn-outline proto-action" type="button">Solicitar contacto</button>
+      <p class="fine proto-msg" hidden>Prototipo: las solicitudes de contacto llegarán por correo al socio.</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+<script>
+  const chips = document.querySelectorAll('.chip');
+  chips.forEach(b => b.addEventListener('click', () => {
+    chips.forEach(x => x.classList.toggle('active', x === b));
+    const s = b.dataset.sector;
+    document.querySelectorAll('.company').forEach(c => { c.hidden = s && c.dataset.sector !== s; });
+  }));
+  document.querySelectorAll('.proto-action').forEach(b => b.addEventListener('click', () => {
+    b.nextElementSibling.hidden = false;
+  }));
+</script>
+{% endblock %}

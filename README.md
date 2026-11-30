@@ -1,8 +1,15 @@
-# EconometricsPO
+# Grupo P (prototype)
 
-Data-driven charts and short articles on Colombia and Latin America, built only from public data.
-The site and charts are in Spanish (Colombian number format: `3.498,46`, `5,1%`; helpers in `econpo/es.py`),
-with a look modelled on portafolio.co: teal/navy palette, Noto Serif headlines, Open Sans text.
+Site prototype for **Grupo P**, a subscription club for small and medium-sized businesses in Colombia:
+data-driven infographics, a quarterly members' survey (Barómetro), benchmarking, sector forums, events,
+member stories, a member directory, expert office hours and membership plans.
+
+The site is in Spanish (Colombian number format: `3.498,46`, `5,1%`; helpers in `econpo/es.py`), with a look
+modelled on portafolio.co: teal/navy palette, Noto Serif headlines, Open Sans text.
+
+**What is real and what is not:** the infographics use real public data (World Bank, IMF, datos.gov.co) and
+refresh weekly. Everything else (companies, people, events, forum threads, Barómetro and benchmark figures)
+is fictitious sample content, and every page says so.
 
 ## Quick start
 
@@ -14,31 +21,40 @@ python -m venv .venv
 ```
 
 Then open http://localhost:8765. Useful flags: `--refresh` re-downloads all data, `--only peso inflation`
-re-renders just those charts.
+re-renders just those infographic charts.
 
-## How it works
+## Site map
+
+| URL | Page | Source |
+|---|---|---|
+| `/` | Landing page | `templates/home.html` |
+| `/infografias/`, `/a/<slug>/` | Infographics (real data) | `econpo/articles.py` |
+| `/barometro/` | Members' survey results (sample) | `content/club.yaml` → `barometro` |
+| `/benchmarking/` | "Your company vs. your sector" (sample) | `content/club.yaml` → `benchmark` |
+| `/foros/`, `/foros/<slug>/` | Forums and threads | `content/foros.yaml` |
+| `/eventos/`, `/eventos/<slug>/` | Events (past dates are hidden automatically) | `content/eventos.yaml` |
+| `/socios/`, `/socios/<slug>/` | Member stories (labelled as member content) and directory | `content/socios.yaml` |
+| `/expertos/` | Expert office hours | `content/club.yaml` → `expertos` |
+| `/planes/` | Plans and membership request form (sends nothing) | `content/club.yaml` → `planes` |
+
+To change sample content, edit the YAML files in `content/` and rebuild; no code changes are needed.
+
+## Code
 
 | Path | Role |
 |---|---|
 | `econpo/sources.py` | Fetchers with on-disk cache: World Bank WDI, IMF WEO (DataMapper), datos.gov.co |
-| `econpo/style.py` | House chart style: 1600×1600 PNGs with title, subtitle, source footer, brand. Chart types: `hbar`, `lines`, `dumbbell` |
-| `econpo/articles.py` | One function per article: fetch, chart, and write copy from the numbers |
-| `build.py` | Runs every builder and writes `site/` (index, article pages, `chart.png` and `data.csv` per article) |
-| `templates/`, `static/` | Jinja templates and CSS for the site |
+| `econpo/style.py` | House chart style: 1600×1600 PNGs. Chart types: `hbar`, `lines`, `dumbbell` |
+| `econpo/articles.py` | One function per infographic: fetch, chart, and write copy from the numbers |
+| `econpo/club.py` | Loads the YAML content and draws the Barómetro charts |
+| `build.py` | Builds everything into `site/` |
+| `templates/`, `static/` | Jinja templates (`_cards.html` holds shared cards) and CSS |
 
-Headlines and body numbers are computed from the data, so a rebuild with `--refresh` keeps the copy accurate.
+Deployment: `.github/workflows/pages.yml` rebuilds and publishes to GitHub Pages on every push to `main` and
+every Monday.
 
-## Adding an article
+## What a production version needs
 
-Write a function in `econpo/articles.py` that takes the output folder, renders `chart.png` with one of the
-`style` helpers, and returns an `Article`. Then add it to `BUILDERS`.
-
-## More public sources to add
-
-- **Banco de la República** (rates, TRM, BOP): suameca / series API
-- **DANE** (GEIH labour, IPC, GDP by department): datos.gov.co and DANE downloads
-- **datos.gov.co**: thousands of Socrata datasets (SECOP contracts, security, education)
-- **CEPALSTAT** (ECLAC) API: regional social and economic indicators
-- **OECD SDMX API**: Colombia, Mexico, Chile and Costa Rica vs OECD
-- **UN Comtrade / Observatory of Economic Complexity**: export composition
-- **FRED**: commodity prices (Brent, coffee) for context charts
+Sign-in and member accounts, a real forum engine (e.g. Discourse with single sign-on), event registration,
+payments in pesos (PSE, cards), the Barómetro survey and benchmarking pipeline, and a content workflow for
+member stories with clear labelling and editorial review.

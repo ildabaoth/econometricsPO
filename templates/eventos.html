@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% import "_cards.html" as cards with context %}
+{% block title %}Eventos · Grupo P{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="eyebrow">Eventos</div>
+  <h1>Agenda de socios</h1>
+  <p>Encuentros virtuales para entender la coyuntura, desayunos y ruedas de negocios en las principales ciudades, y think tanks cerrados por sector.</p>
+</section>
+<div class="filters" role="toolbar" aria-label="Filtrar por tipo">
+  <button class="chip active" data-tipo="">Todos</button>
+  {% for t in tipos %}<button class="chip" data-tipo="{{ t }}">{{ t }}</button>{% endfor %}
+</div>
+<section class="event-list wide">{% for e in eventos %}{{ cards.event_card(e) }}{% endfor %}</section>
+<section class="block how-grid">
+  <div><h3>Virtuales</h3><p>Incluidos en todos los planes. Las grabaciones quedan disponibles para los socios.</p></div>
+  <div><h3>Presenciales</h3><p>Cupos según el plan: Empresarial (2) y Aliado (6) por evento.</p></div>
+  <div><h3>Think tanks</h3><p>Sesiones cerradas bajo la regla de Chatham House, con conclusiones públicas.</p></div>
+</section>
+<script>
+  const chips = document.querySelectorAll('.chip');
+  chips.forEach(b => b.addEventListener('click', () => {
+    chips.forEach(x => x.classList.toggle('active', x === b));
+    const t = b.dataset.tipo;
+    document.querySelectorAll('.event-card').forEach(c => { c.hidden = t && c.dataset.tipo !== t; });
+  }));
+</script>
+{% endblock %}

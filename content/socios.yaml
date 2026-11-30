@@ -1,0 +1,96 @@
+# Prototype content: every company and person here is FICTITIOUS.
+
+empresas:
+  - slug: solar-caribe
+    nombre: Solar Caribe Energía S.A.S.
+    sector: Energía y renovables
+    ciudad: Barranquilla
+    tamano: 45 empleados
+    descripcion: Diseña e instala sistemas solares para plantas industriales y centros comerciales en la región Caribe.
+    ofrece: Estudios de autogeneración y mantenimiento de sistemas fotovoltaicos
+    busca: Clientes industriales con alto consumo diurno
+  - slug: andes-logistica
+    nombre: Andes Logística Integral
+    sector: Comercio y retail
+    ciudad: Bogotá
+    tamano: 120 empleados
+    descripcion: Operador logístico de última milla para cadenas de comercio y tiendas en línea.
+    ofrece: Almacenamiento y distribución urbana en Bogotá y la Sabana
+    busca: Tiendas en línea que quieran tercerizar su despacho
+  - slug: cafe-alto-huila
+    nombre: Café Alto Huila Exportadores
+    sector: Agroindustria
+    ciudad: Neiva
+    tamano: 30 empleados
+    descripcion: Compra, trilla y exporta cafés especiales de pequeños productores del sur del Huila.
+    ofrece: Cafés especiales con trazabilidad por finca
+    busca: Socios logísticos para envíos a Asia
+  - slug: metalmecanica-valle
+    nombre: Metalmecánica del Valle
+    sector: Manufactura
+    ciudad: Cali
+    tamano: 85 empleados
+    descripcion: Fabrica estructuras metálicas y piezas a la medida para la industria azucarera y de alimentos.
+    ofrece: Corte láser, soldadura certificada y montaje
+    busca: Proveedores de acero con entregas programadas
+  - slug: nodo-software
+    nombre: Nodo Software
+    sector: Tecnología y servicios
+    ciudad: Medellín
+    tamano: 60 empleados
+    descripcion: Desarrolla software de facturación e inventarios para pymes de comercio.
+    ofrece: Implementación de ERP para empresas de 20 a 200 empleados
+    busca: Aliados comerciales en Centroamérica
+  - slug: servicios-petroleros-meta
+    nombre: Servicios Petroleros del Meta
+    sector: Petróleo y gas
+    ciudad: Villavicencio
+    tamano: 150 empleados
+    descripcion: Presta servicios de mantenimiento de pozos y transporte de fluidos a operadores de los Llanos.
+    ofrece: Mantenimiento de equipos de superficie con estándares HSE
+    busca: Proveedores locales de repuestos y talleres certificados
+  - slug: textiles-montana
+    nombre: Textiles Montaña
+    sector: Manufactura
+    ciudad: Medellín
+    tamano: 70 empleados
+    descripcion: Confecciona ropa deportiva técnica para marcas propias y de terceros.
+    ofrece: Producción de lotes medianos con telas recicladas
+    busca: Marcas que quieran producir en Colombia
+  - slug: mercado-verde
+    nombre: Mercado Verde Tiendas
+    sector: Comercio y retail
+    ciudad: Bogotá
+    tamano: 95 empleados
+    descripcion: Cadena de seis tiendas de alimentos orgánicos y productos locales.
+    ofrece: Espacio en góndola para productores regionales
+    busca: Proveedores de frutas y verduras con certificación orgánica
+
+historias:
+  - slug: solar-caribe-vende-energia
+    empresa: solar-caribe
+    fecha: 2026-11-18
+    titulo: "Solar Caribe Energía: de instalar paneles a vender energía a sus vecinos industriales"
+    entradilla: La empresa barranquillera pasó de ser contratista a operar sus propios techos solares en zonas francas del Caribe.
+    cuerpo:
+      - Cuando Solar Caribe Energía empezó en 2019, su negocio era instalar paneles y entregar las llaves. Hoy opera once techos solares en bodegas de zonas francas y vende la energía a las empresas que los ocupan, con contratos a diez años.
+      - "El cambio vino de los mismos clientes: muchos no querían invertir en los equipos, pero sí comprar energía más barata y estable. Ese modelo nos obligó a aprender de financiación tanto como de ingeniería, explica su gerente general."
+      - La empresa espera duplicar su capacidad instalada en 2027 y busca clientes industriales con alto consumo durante el día.
+  - slug: cafe-alto-huila-corea
+    empresa: cafe-alto-huila
+    fecha: 2026-11-04
+    titulo: "Del Huila a Seúl: la apuesta de una exportadora por los cafés especiales"
+    entradilla: Café Alto Huila Exportadores cerró su primer contrato anual con tostadores de Corea del Sur.
+    cuerpo:
+      - La exportadora trabaja con 140 pequeños productores del sur del Huila y paga primas por calidad que se calculan lote por lote, con la trazabilidad de cada finca disponible para el comprador.
+      - "Corea es un mercado exigente, pero paga por la historia detrás de cada taza. Lo difícil no fue vender, sino garantizar la logística y la consistencia de la calidad durante todo el año."
+      - El reto para 2027 es la logística a Asia. La empresa busca aliados para consolidar carga desde el puerto de Buenaventura.
+  - slug: nodo-software-panama
+    empresa: nodo-software
+    fecha: 2026-10-21
+    titulo: Nodo Software abre su primera oficina en Ciudad de Panamá
+    entradilla: La desarrolladora antioqueña de software para pymes quiere llevar su sistema de facturación a Centroamérica.
+    cuerpo:
+      - Nodo Software atiende a más de 900 comercios en Colombia con su sistema de facturación electrónica e inventarios. La oficina en Panamá será la base para adaptar el producto a las normas de facturación de la región.
+      - "Las pymes de Centroamérica tienen los mismos problemas que las de aquí: inventarios en hojas de cálculo y poco tiempo para la tecnología. Llegamos con un producto probado y lo adaptamos a cada país."
+      - La empresa busca aliados comerciales en Panamá, Costa Rica y Guatemala.

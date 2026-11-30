@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% import "_cards.html" as cards with context %}
+{% block title %}{{ e.titulo }} · Grupo P{% endblock %}
+{% block description %}{{ e.resumen }}{% endblock %}
+{% block content %}
+<div class="detail-layout">
+  <article class="article">
+    <a class="back" href="{{ root }}eventos/index.html">← Eventos</a>
+    <div class="tags">{{ e.tipo }} · {{ e.sectores }}</div>
+    <h1>{{ e.titulo }}</h1>
+    <p class="deck">{{ e.resumen }}</p>
+    {% if e.nota %}<div class="notice">{{ e.nota }}</div>{% endif %}
+    <h2>Agenda</h2>
+    <ul class="agenda">{% for item in e.agenda %}<li>{{ item }}</li>{% endfor %}</ul>
+    {% if e.ponentes %}
+    <h2>Participan</h2>
+    <div class="speakers">
+      {% for p in e.ponentes %}
+      <div class="speaker"><div class="avatar">{{ p.nombre[0] }}</div><div><strong>{{ p.nombre }}</strong><span class="muted">{{ p.cargo }}</span></div></div>
+      {% endfor %}
+    </div>
+    <p class="fine">Ponentes ficticios (prototipo).</p>
+    {% endif %}
+  </article>
+  <aside class="side-card">
+    <div class="date-badge big"><span class="d">{{ e.fecha|dia }}</span><span class="m">{{ e.fecha|mes }}</span></div>
+    <dl>
+      <dt>Fecha</dt><dd>{{ e.fecha|fecha }}</dd>
+      <dt>Hora</dt><dd>{{ e.hora }}</dd>
+      <dt>Lugar</dt><dd>{{ e.lugar }}</dd>
+      <dt>Incluido desde</dt><dd>Plan {{ e.plan }}</dd>
+    </dl>
+    <button class="btn full proto-action" type="button">Inscribirme</button>
+    <p class="fine proto-msg" hidden>Prototipo: la inscripción todavía no está activa.</p>
+  </aside>
+</div>
+<section class="block">
+  <div class="block-head"><h2>Otros eventos</h2></div>
+  <div class="event-list">{% for x in otros %}{{ cards.event_card(x) }}{% endfor %}</div>
+</section>
+<script>
+  document.querySelectorAll('.proto-action').forEach(b => b.addEventListener('click', () => {
+    b.closest('aside').querySelector('.proto-msg').hidden = false;
+  }));
+</script>
+{% endblock %}

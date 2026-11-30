@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Benchmarking · Grupo P{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="eyebrow">Benchmarking · Plan Empresarial</div>
+  <h1>Su empresa frente a su sector</h1>
+  <p>Así se ve el informe trimestral de un socio: cada indicador comparado con el de empresas similares de su sector, sin revelar los datos de ninguna de ellas.</p>
+  <div class="notice">Prototipo: ejemplo con una empresa ficticia ({{ bm.empresa }}) y cifras ilustrativas.</div>
+</section>
+<div class="bench-head">
+  <div><span class="muted">Empresa</span><strong>{{ bm.empresa }}</strong></div>
+  <div><span class="muted">Sector</span><strong>{{ bm.sector }}</strong></div>
+  <div><span class="muted">Pares comparados</span><strong>{{ bm.pares }} empresas</strong></div>
+  <div><span class="muted">Periodo</span><strong>{{ bm.periodo }}</strong></div>
+</div>
+<section class="bench">
+  {% for r in rows %}
+  <div class="bench-row">
+    <div class="bench-label">
+      <strong>{{ r.nombre }}</strong>
+      <span class="muted">{{ "Más alto es mejor" if r.mejor == "alto" else "Más bajo es mejor" }}</span>
+    </div>
+    <div class="bench-track" role="img" aria-label="{{ r.nombre }}: {{ r.fmt_val }} frente a una mediana de {{ r.fmt_med }}">
+      <div class="bench-band" style="left: {{ r.x_p25 }}%; width: {{ r.x_p75 - r.x_p25 }}%"></div>
+      <div class="bench-median" style="left: {{ r.x_med }}%"><span>Mediana {{ r.fmt_med }}</span></div>
+      <div class="bench-dot {{ 'good' if r.bueno else 'bad' }}" style="left: {{ r.x_val }}%"><span>{{ r.fmt_val }}</span></div>
+    </div>
+    <div class="bench-pct {{ 'good' if r.bueno else 'bad' }}">Percentil {{ r.percentil }}</div>
+  </div>
+  {% endfor %}
+  <p class="muted legend-line"><span class="legend-band"></span> Mitad central del sector (percentiles 25 a 75) &nbsp; <span class="legend-dot"></span> Su empresa</p>
+</section>
+<section class="member-note">
+  <strong>Lectura rápida:</strong> la empresa crece más rápido que su sector y retiene mejor a su personal, pero su margen está por debajo de la mediana y tarda más en cobrar: sus días de cartera están entre los más altos de sus pares. El foro de <a href="../foros/factoring-flujo-de-caja/index.html">financiación</a> y las horas con <a href="../expertos/index.html">expertos</a> son un buen punto de partida.
+</section>
+{% endblock %}

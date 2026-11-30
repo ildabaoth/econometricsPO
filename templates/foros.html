@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% import "_cards.html" as cards with context %}
+{% block title %}Foros · Grupo P{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="eyebrow">Foros</div>
+  <h1>Conversaciones entre socios</h1>
+  <p>Foros por sector y por tema, moderados por el equipo de Grupo P. Solo participan empresas socias verificadas.</p>
+  <p class="muted">{{ total_hilos|num }} conversaciones · {{ total_mensajes|num }} mensajes (cifras ilustrativas)</p>
+</section>
+<div class="forum-layout">
+  <div>
+    <div class="filters" role="toolbar" aria-label="Filtrar por foro">
+      <button class="chip active" data-cat="">Todos</button>
+      {% for c in categorias %}<button class="chip" data-cat="{{ c.slug }}">{{ c.nombre }}</button>{% endfor %}
+    </div>
+    <div class="thread-list">{% for t in hilos %}{{ cards.thread_row(t) }}{% endfor %}</div>
+    <p class="empty muted" hidden>Todavía no hay conversaciones de ejemplo en este foro.</p>
+    <button class="btn proto-action" type="button">Iniciar una conversación</button>
+    <p class="fine proto-msg" hidden>Prototipo: publicar estará disponible en la versión con inicio de sesión.</p>
+  </div>
+  <aside>
+    <div class="side-card">
+      <h3>Foros por sector</h3>
+      <ul class="cat-list">{% for c in categorias if c.tipo == "Sector" %}<li><button data-cat="{{ c.slug }}">{{ c.nombre }}</button><span>{{ c.hilos }}</span></li>{% endfor %}</ul>
+      <h3>Foros por tema</h3>
+      <ul class="cat-list">{% for c in categorias if c.tipo == "Tema" %}<li><button data-cat="{{ c.slug }}">{{ c.nombre }}</button><span>{{ c.hilos }}</span></li>{% endfor %}</ul>
+    </div>
+    <div class="side-card rules">
+      <h3>Reglas del foro</h3>
+      <ul>
+        <li>Respeto y nombres reales: cada cuenta corresponde a una empresa socia.</li>
+        <li><strong>Libre competencia:</strong> no se discuten precios, tarifas, salarios ni condiciones comerciales futuras entre competidores.</li>
+        <li>Nada de publicidad fuera de los espacios de contenido de socio.</li>
+        <li>Lo que se comparte en el foro no se publica fuera de él sin permiso.</li>
+      </ul>
+    </div>
+  </aside>
+</div>
+<script>
+  const rows = document.querySelectorAll('.thread-row');
+  const chips = document.querySelectorAll('.chip');
+  function filter(cat) {
+    chips.forEach(x => x.classList.toggle('active', x.dataset.cat === cat));
+    let shown = 0;
+    rows.forEach(r => { r.hidden = cat && r.dataset.cat !== cat; if (!r.hidden) shown++; });
+    document.querySelector('.empty').hidden = shown > 0;
+  }
+  document.querySelectorAll('[data-cat]').forEach(b => {
+    if (b.tagName === 'BUTTON') b.addEventListener('click', () => filter(b.dataset.cat));
+  });
+  document.querySelector('.proto-action').addEventListener('click', () => {
+    document.querySelector('.proto-msg').hidden = false;
+  });
+</script>
+{% endblock %}

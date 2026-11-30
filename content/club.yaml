@@ -1,0 +1,88 @@
+# Plans, experts, Barómetro and benchmarking demo. Barómetro and benchmark figures are ILLUSTRATIVE.
+
+planes:
+  - nombre: Esencial
+    para: Pequeñas empresas que quieren información y comunidad
+    destacado: false
+    incluye:
+      - Infografías y brief semanal de economía
+      - Foros por sector y por tema
+      - Eventos virtuales
+      - Resultados generales del Barómetro
+      - Perfil en el directorio de socios
+  - nombre: Empresarial
+    para: Medianas empresas que quieren compararse y conectar
+    destacado: true
+    incluye:
+      - Todo lo del plan Esencial
+      - Benchmarking trimestral de su empresa frente a su sector
+      - 2 cupos en cada evento presencial
+      - 4 infografías personalizadas al año
+      - 2 sesiones al año con expertos
+      - Ruedas de negocios
+  - nombre: Aliado
+    para: Empresas que quieren visibilidad y liderazgo en su sector
+    destacado: false
+    incluye:
+      - Todo lo del plan Empresarial
+      - 2 historias de socio al año, marcadas como contenido de socio
+      - Columna de opinión (sujeta a revisión editorial)
+      - Participación en think tanks
+      - 12 infografías personalizadas al año
+      - Opción de patrocinar eventos
+
+expertos:
+  - tema: Tributario
+    nombre: Carolina Vélez
+    perfil: Abogada tributarista, 15 años asesorando pymes
+    aliado: Firma aliada de asesoría tributaria
+    franjas: ["Martes 9:00 a. m.", "Martes 10:00 a. m.", "Jueves 3:00 p. m."]
+  - tema: Laboral
+    nombre: Esteban Rojas
+    perfil: Especialista en derecho laboral y seguridad social
+    aliado: Firma aliada de abogados
+    franjas: ["Lunes 11:00 a. m.", "Miércoles 4:00 p. m."]
+  - tema: Comercio exterior
+    nombre: Juliana Torres
+    perfil: Asesora en exportaciones, certificaciones y logística internacional
+    aliado: Agencia aliada de comercio exterior
+    franjas: ["Miércoles 9:00 a. m.", "Viernes 10:00 a. m."]
+  - tema: Financiación
+    nombre: Andrés Quintero
+    perfil: Banquero de empresas, experto en crédito y coberturas cambiarias
+    aliado: Banco aliado
+    franjas: ["Jueves 8:00 a. m.", "Jueves 9:00 a. m.", "Viernes 2:00 p. m."]
+
+barometro:
+  trimestre: Cuarto trimestre de 2026
+  empresas: 214
+  titulares:
+    - {valor: "+11", texto: "Balance de expectativas de ventas para los próximos seis meses"}
+    - {valor: "41%", texto: "de las empresas planea contratar personal en el próximo trimestre"}
+    - {valor: "58%", texto: "señala el costo de la financiación como su principal preocupación"}
+  expectativas:  # % que espera mejorar menos % que espera empeorar
+    Tecnología y servicios: 32
+    Agroindustria: 21
+    Energía y renovables: 18
+    Comercio y retail: 6
+    Manufactura: -4
+    Petróleo y gas: -12
+  preocupaciones:  # % de empresas que la mencionan entre sus tres principales
+    Costo de la financiación: 58
+    Demanda débil: 47
+    Carga tributaria: 44
+    Tasa de cambio: 39
+    Seguridad: 31
+    Disponibilidad de talento: 26
+
+benchmark:
+  empresa: Metalmecánica del Valle
+  sector: Manufactura
+  pares: 38
+  periodo: Tercer trimestre de 2026
+  indicadores:
+    - {nombre: Crecimiento de las ventas (anual), unidad: "%", valor: 8.2, mediana: 5.1, p25: 1.8, p75: 9.4, percentil: 68, mejor: alto}
+    - {nombre: Margen EBITDA, unidad: "%", valor: 11.4, mediana: 13.0, p25: 9.1, p75: 16.2, percentil: 41, mejor: alto}
+    - {nombre: Días de cartera, unidad: " días", valor: 62, mediana: 48, p25: 35, p75: 66, percentil: 28, mejor: bajo}
+    - {nombre: Rotación de personal (anual), unidad: "%", valor: 9, mediana: 14, p25: 8, p75: 21, percentil: 74, mejor: bajo}
+    - {nombre: Exportaciones sobre ventas, unidad: "%", valor: 12, mediana: 7, p25: 0, p75: 15, percentil: 70, mejor: alto}

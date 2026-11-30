@@ -3,36 +3,66 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}EconometricsPO · Colombia y América Latina en gráficos{% endblock %}</title>
-  <meta name="description" content="{% block description %}Gráficos basados en datos públicos sobre la economía de Colombia y América Latina.{% endblock %}">
+  <title>{% block title %}Grupo P · El club de las empresas que deciden con datos{% endblock %}</title>
+  <meta name="description" content="{% block description %}Grupo P: infografías, benchmarks, foros, eventos y visibilidad para pequeñas y medianas empresas de Colombia.{% endblock %}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ root }}static/style.css?v={{ css_ver }}">
 </head>
 <body>
+  <div class="proto-banner">
+    <div class="wrap"><strong>Prototipo.</strong> Las empresas, personas, eventos, foros y cifras del Barómetro son ficticios. Las infografías usan datos públicos reales.</div>
+  </div>
   <header class="site-header">
     <div class="topbar wrap">
       <span>{{ today }}</span>
-      <span class="topbar-note">Datos públicos · Actualización semanal</span>
+      <span class="topbar-actions"><a href="{{ root }}planes/index.html#solicitud">Ingresar</a></span>
     </div>
     <div class="masthead wrap">
-      <a class="brand" href="{{ root }}index.html">Econometrics<span>PO</span></a>
+      <a class="logo" href="{{ root }}index.html" aria-label="Grupo P, inicio"><span class="logo-word">Grupo</span><span class="logo-p">P</span></a>
+      <a class="btn btn-small masthead-cta" href="{{ root }}planes/index.html">Únete</a>
     </div>
-    <nav class="sections" aria-label="Temas">
+    {% set nav = [("inicio", "index.html", "Inicio"), ("infografias", "infografias/index.html", "Infografías"),
+                  ("barometro", "barometro/index.html", "Barómetro"), ("benchmarking", "benchmarking/index.html", "Benchmarking"),
+                  ("foros", "foros/index.html", "Foros"), ("eventos", "eventos/index.html", "Eventos"),
+                  ("socios", "socios/index.html", "Socios"), ("expertos", "expertos/index.html", "Expertos"),
+                  ("planes", "planes/index.html", "Planes")] %}
+    <nav class="sections" aria-label="Secciones">
       <div class="wrap">
-        {% for t in nav_tags %}<a href="{{ root }}index.html#{{ t|lower|replace(' ', '-') }}">{{ t }}</a>{% endfor %}
+        {% for key, href, label in nav %}<a href="{{ root }}{{ href }}"{% if section == key %} class="active" aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
       </div>
     </nav>
   </header>
+  <script>
+    // On narrow screens the section bar scrolls sideways: keep the current section visible.
+    document.querySelector('.sections a.active')?.scrollIntoView({ inline: 'center', block: 'nearest' });
+  </script>
   <main class="wrap">{% block content %}{% endblock %}</main>
   <footer class="site-footer">
-    <div class="wrap" id="fuentes">
-      <div class="brand brand-footer">Econometrics<span>PO</span></div>
-      <h3>Fuentes de datos</h3>
-      <p>Todos los gráficos se generan a partir de datos públicos: los Indicadores del Desarrollo Mundial del Banco
-        Mundial, las Perspectivas de la Economía Mundial del FMI y el portal de datos abiertos de Colombia
-        (datos.gov.co). Cada artículo enlaza sus fuentes y permite descargar los datos en CSV.</p>
+    <div class="wrap footer-grid">
+      <div>
+        <div class="logo logo-footer"><span class="logo-word">Grupo</span><span class="logo-p">P</span></div>
+        <p>El club de las pequeñas y medianas empresas de Colombia que deciden con datos: información de su sector, comunidad, eventos y visibilidad.</p>
+      </div>
+      <div>
+        <h3>El club</h3>
+        <ul>
+          <li><a href="{{ root }}foros/index.html">Foros</a></li>
+          <li><a href="{{ root }}eventos/index.html">Eventos</a></li>
+          <li><a href="{{ root }}socios/index.html">Socios</a></li>
+          <li><a href="{{ root }}planes/index.html">Planes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Datos</h3>
+        <ul>
+          <li><a href="{{ root }}infografias/index.html">Infografías</a></li>
+          <li><a href="{{ root }}barometro/index.html">Barómetro</a></li>
+          <li><a href="{{ root }}benchmarking/index.html">Benchmarking</a></li>
+        </ul>
+        <p class="footer-small">Las infografías usan datos públicos del Banco Mundial, el FMI y datos.gov.co.</p>
+      </div>
     </div>
   </footer>
 </body>

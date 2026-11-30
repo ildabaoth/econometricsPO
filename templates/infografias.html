@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% import "_cards.html" as cards with context %}
+{% block title %}Infografías · Grupo P{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="eyebrow">Infografías</div>
+  <h1>Colombia y América Latina, en gráficos</h1>
+  <p>Lecturas cortas construidas con datos públicos, que se actualizan cada semana. Cada una se puede descargar con sus datos.</p>
+</section>
+<div class="filters" role="toolbar" aria-label="Filtrar por tema">
+  <button class="chip active" data-tag="">Todos</button>
+  {% for t in tags %}<button class="chip" data-tag="{{ t }}">{{ t }}</button>{% endfor %}
+</div>
+<section class="grid">{% for a in articles %}{{ cards.info_card(a) }}{% endfor %}</section>
+<script>
+  const chips = document.querySelectorAll('.chip');
+  chips.forEach(b => b.addEventListener('click', () => {
+    chips.forEach(x => x.classList.toggle('active', x === b));
+    const t = b.dataset.tag;
+    document.querySelectorAll('.card').forEach(c => { c.hidden = t && !c.dataset.tags.split('|').includes(t); });
+  }));
+</script>
+{% endblock %}
