@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import shutil
 import sys
 import traceback
@@ -62,6 +63,8 @@ def main() -> int:
         shutil.copytree(ROOT / "static", SITE / "static", dirs_exist_ok=True)
         counts = Counter(t for a in built for t in a.tags)
         common = {"today": es.fecha(dt.date.today()).capitalize(),
+                  # cache-buster: browsers refetch the stylesheet whenever its content changes
+                  "css_ver": hashlib.sha1((ROOT / "static" / "style.css").read_bytes()).hexdigest()[:8],
                   "nav_tags": [t for t, _ in counts.most_common() if t != "Colombia"][:6]}
         for art in built:
             more = [a for a in built if a is not art and set(a.tags) & set(art.tags) - {"Colombia"}][:3]
