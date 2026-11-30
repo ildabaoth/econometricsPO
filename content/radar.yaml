@@ -1,0 +1,107 @@
+# Radar: sectors for Colombian small and medium businesses.
+#   unspsc: 2-digit UNSPSC segments used to classify SECOP II public tenders
+#   ciiu:   2-digit CIIU (Rev. 4 A.C.) divisions used for credit rates by activity
+#   precios: key price series shown on the sector page (see PRICES in econpo/radar.py)
+#   vigilar: what a business in the sector should keep an eye on (general, editorial)
+
+sectores:
+  - slug: agro
+    nombre: Agro y alimentos
+    descripcion: Producción agrícola y pecuaria, café, flores y procesamiento de alimentos.
+    unspsc: ["10", "11", "21", "50", "70"]
+    ciiu: ["01", "02", "03", "10", "11"]
+    precios: [cafe, trm]
+    vigilar:
+      - El precio internacional del café y la tasa de cambio, que juntos definen el ingreso de los exportadores.
+      - El costo de fertilizantes e insumos importados, que también se mueve con el dólar.
+      - Las compras públicas de alimentos (programas de alimentación escolar y entidades territoriales).
+  - slug: comercio
+    nombre: Comercio y suministros
+    descripcion: Tiendas, distribuidores y proveedores de bienes de consumo, dotación y papelería.
+    unspsc: ["14", "44", "47", "49", "52", "53", "55", "56", "60"]
+    ciiu: ["45", "46", "47"]
+    precios: [trm]
+    vigilar:
+      - La tasa de cambio, que define el costo de la mercancía importada.
+      - El costo del crédito para capital de trabajo e inventarios.
+      - Las licitaciones de dotación, papelería y aseo, frecuentes en entidades públicas.
+  - slug: construccion
+    nombre: Construcción
+    descripcion: Obras civiles, edificaciones, mantenimiento de infraestructura y materiales.
+    unspsc: ["22", "30", "72", "95"]
+    ciiu: ["41", "42", "43"]
+    precios: []
+    vigilar:
+      - Las obras de mantenimiento y mejoramiento de municipios, la categoría con más procesos abiertos en SECOP.
+      - El costo del crédito, clave para financiar la obra mientras llegan los pagos.
+      - Los requisitos de experiencia e inscripción en el Registro Único de Proponentes (RUP).
+  - slug: manufactura
+    nombre: Manufactura
+    descripcion: Industria metalmecánica, textil, química, de plásticos, muebles y otros bienes.
+    unspsc: ["12", "13", "23", "24", "27", "31", "32", "39", "40", "41", "46"]
+    ciiu: ["13", "14", "15", "16", "17", "18", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33"]
+    precios: [trm]
+    vigilar:
+      - El dólar, que encarece las materias primas importadas pero ayuda a quien exporta.
+      - El costo de la energía eléctrica para las plantas.
+      - Las compras públicas de equipos, mobiliario y elementos de seguridad.
+  - slug: energia-mineria
+    nombre: Energía, minería e hidrocarburos
+    descripcion: Generación y comercialización de energía, carbón, minerales, petróleo y sus proveedores.
+    unspsc: ["15", "20", "26", "83"]
+    ciiu: ["05", "06", "07", "08", "09", "19", "35"]
+    precios: [energia, brent, carbon]
+    vigilar:
+      - El precio de la energía en bolsa, que afecta la factura de las empresas con contratos indexados.
+      - Los precios internacionales del petróleo y el carbón, que mueven la demanda de servicios para el sector.
+      - Las oportunidades como proveedor local de operadores mineros y petroleros.
+  - slug: salud
+    nombre: Salud
+    descripcion: IPS, laboratorios, proveedores de medicamentos, dispositivos y servicios de salud.
+    unspsc: ["42", "51", "85"]
+    ciiu: ["86", "87", "88"]
+    precios: []
+    vigilar:
+      - Las compras de hospitales públicos (ESE), un comprador frecuente de servicios y suministros.
+      - Los plazos de pago del sistema de salud y su efecto en el flujo de caja.
+      - El costo del crédito para financiar la cartera.
+  - slug: tecnologia
+    nombre: Tecnología y servicios profesionales
+    descripcion: Software, consultoría, ingeniería, publicidad, servicios financieros y formación.
+    unspsc: ["43", "80", "81", "82", "84", "86"]
+    ciiu: ["58", "59", "60", "61", "62", "63", "69", "70", "71", "72", "73", "74", "75"]
+    precios: [trm]
+    vigilar:
+      - Los procesos de consultoría e interventoría (concursos de méritos) en entidades públicas.
+      - La tasa de cambio, que define el costo de licencias y servicios en la nube pagados en dólares.
+      - La demanda de transformación digital en entidades territoriales.
+  - slug: transporte
+    nombre: Transporte y logística
+    descripcion: Transporte de carga y pasajeros, almacenamiento, mensajería y logística.
+    unspsc: ["25", "78"]
+    ciiu: ["49", "50", "51", "52", "53"]
+    precios: [brent]
+    vigilar:
+      - El precio internacional del petróleo, referencia para el costo del combustible.
+      - Las licitaciones de transporte escolar, de personal y de carga de entidades públicas.
+      - El costo del crédito para renovar flota.
+  - slug: turismo
+    nombre: Turismo y restaurantes
+    descripcion: Hoteles, agencias de viaje, restaurantes, eventos y entretenimiento.
+    unspsc: ["90"]
+    ciiu: ["55", "56", "79"]
+    precios: [trm]
+    vigilar:
+      - La tasa de cambio, que hace más o menos atractivo a Colombia para los turistas extranjeros.
+      - Las licitaciones de logística de eventos, alojamiento y alimentación de entidades públicas.
+      - El costo del crédito para remodelaciones y temporadas altas.
+  - slug: servicios-generales
+    nombre: Servicios generales
+    descripcion: Aseo, vigilancia, mantenimiento, servicios ambientales y apoyo administrativo.
+    unspsc: ["76", "77", "92", "93", "94"]
+    ciiu: ["37", "38", "39", "77", "78", "80", "81", "82"]
+    precios: []
+    vigilar:
+      - Los contratos públicos de aseo, cafetería, vigilancia y gestión de residuos.
+      - El efecto del salario mínimo en los costos de los contratos intensivos en personal.
+      - Los requisitos de licencias y habilitaciones propios de cada servicio.

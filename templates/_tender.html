@@ -1,0 +1,12 @@
+<article class="tender">
+  <div class="tender-main">
+    <div class="tags">{{ t.entidad }} · {{ t.ciudad }}, {{ t.depto }}</div>
+    <p class="tender-desc">{{ t.desc }}</p>
+    <p class="muted tender-meta">{{ t.modalidad }}</p>
+  </div>
+  <div class="tender-side">
+    <strong>{{ t.valor_txt }}</strong>
+    <span class="muted">Cierra el {{ t.cierre_txt }}</span>
+    {% if t.url %}<a href="{{ t.url }}" target="_blank" rel="noopener">Ver en SECOP ↗</a>{% endif %}
+  </div>
+</article>

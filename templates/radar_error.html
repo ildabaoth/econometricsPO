@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Radar de negocios · Grupo P{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="eyebrow">Pilar Tendencias · Radar de negocios</div>
+  <h1>Radar de negocios</h1>
+  <div class="notice">Los datos del Radar no están disponibles en este momento porque una de las fuentes públicas no respondió. Se actualizarán en la próxima publicación.</div>
+</section>
+<section class="block">
+  <div class="block-head"><h2>Guías prácticas</h2></div>
+  <ul class="guide-list">{% for g in guias %}<li><a href="guias/{{ g.slug }}/index.html"><strong>{{ g.titulo }}</strong><span class="muted">{{ g.resumen }}</span></a></li>{% endfor %}</ul>
+</section>
+{% endblock %}

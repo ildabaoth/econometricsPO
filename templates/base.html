@@ -12,7 +12,7 @@
 </head>
 <body>
   <div class="proto-banner">
-    <div class="wrap"><strong>Prototipo.</strong> Las empresas, personas, eventos, foros y cifras del Barómetro son ficticios. Las infografías usan datos públicos reales.</div>
+    <div class="wrap"><strong>Prototipo.</strong> Las empresas, personas, eventos, foros y cifras del Barómetro son ficticios. Las infografías y el Radar usan datos públicos reales.</div>
   </div>
   <header class="site-header">
     <div class="topbar wrap">
@@ -24,6 +24,7 @@
       <a class="btn btn-small masthead-cta" href="{{ root }}planes/index.html">Únete</a>
     </div>
     {% set nav = [("inicio", "index.html", "Inicio"), ("infografias", "infografias/index.html", "Tendencias"),
+                  ("radar", "radar/index.html", "Radar"),
                   ("barometro", "barometro/index.html", "Barómetro"), ("benchmarking", "benchmarking/index.html", "Benchmarking"),
                   ("foros", "foros/index.html", "Foros"), ("eventos", "eventos/index.html", "Eventos"),
                   ("socios", "socios/index.html", "Empresas P"), ("expertos", "expertos/index.html", "Expertos"),
@@ -58,10 +59,12 @@
         <h3>Tendencias</h3>
         <ul>
           <li><a href="{{ root }}infografias/index.html">Infografías</a></li>
+          <li><a href="{{ root }}radar/index.html">Radar de negocios</a></li>
+          <li><a href="{{ root }}radar/oportunidades/index.html">Licitaciones abiertas</a></li>
           <li><a href="{{ root }}barometro/index.html">Barómetro</a></li>
           <li><a href="{{ root }}benchmarking/index.html">Benchmarking</a></li>
         </ul>
-        <p class="footer-small">Las infografías usan datos públicos del Banco Mundial, el FMI y datos.gov.co.</p>
+        <p class="footer-small">Las infografías y el Radar usan datos públicos del Banco Mundial, el FMI, SECOP II, la Superintendencia Financiera (datos.gov.co) y XM.</p>
       </div>
     </div>
   </footer>

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Licitaciones abiertas · Radar · Grupo P{% endblock %}
+{% block description %}Licitaciones públicas abiertas en Colombia, filtrables por sector, departamento y fecha de cierre.{% endblock %}
+{% block content %}
+<section class="page-head">
+  <a class="back" href="../index.html">← Radar de negocios</a>
+  <div class="eyebrow">Radar · Oportunidades</div>
+  <h1>Licitaciones públicas abiertas</h1>
+  <p>Procesos competitivos publicados en SECOP II que todavía reciben ofertas: mínima cuantía, selección abreviada, licitación pública y concursos de méritos. Se excluyen las contrataciones directas.</p>
+  <p class="muted">Datos reales de SECOP II (datos.gov.co), actualizados el {{ actualizado }}. Confirme siempre plazos y requisitos en el proceso original. El sector se asigna según el código de producto (UNSPSC) que registra cada entidad.</p>
+</section>
+<form class="opp-filters" id="filters" onsubmit="event.preventDefault()">
+  <label>Sector<select id="f-sector"><option value="">Todos</option>{% for s in sectores %}<option value="{{ s.slug }}">{{ s.nombre }}</option>{% endfor %}<option value="otros">Otros</option></select></label>
+  <label>Departamento<select id="f-depto"><option value="">Todos</option>{% for d in deptos %}<option>{{ d }}</option>{% endfor %}</select></label>
+  <label>Cierra en<select id="f-cierre"><option value="">Cualquier fecha</option><option value="7">7 días</option><option value="15">15 días</option><option value="30">30 días</option></select></label>
+  <label>Ordenar<select id="f-orden"><option value="cierre">Cierre más próximo</option><option value="valor">Mayor valor</option></select></label>
+  <label class="grow">Buscar<input id="f-q" type="search" placeholder="Ej.: dotación, software, mantenimiento vial"></label>
+</form>
+<p class="muted" id="count" aria-live="polite">Cargando procesos…</p>
+<div class="tender-list" id="list"></div>
+<button class="btn btn-outline" id="more" type="button" hidden>Ver más</button>
+<div class="member-note"><strong>Para socios:</strong> alertas por correo cuando se publique un proceso de su sector y región (en desarrollo). <a href="../../planes/index.html">Ver planes</a></div>
+<script>
+  const $ = id => document.getElementById(id);
+  const fmt = v => '$' + Math.round(v).toLocaleString('es-CO');
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+  const norm = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  let all = [], shown = 0, rows = [], names = {};
+  const PAGE = 30;
+  const params = new URLSearchParams(location.search);
+  if (params.get('sector')) $('f-sector').value = params.get('sector');
+
+  function card(t) {
+    return `<article class="tender"><div class="tender-main">
+      <div class="tags">${esc(names[t.sector] || '')} · ${esc(t.entidad)} · ${esc(t.ciudad)}, ${esc(t.depto)}</div>
+      <p class="tender-desc">${esc(t.desc)}</p><p class="muted tender-meta">${esc(t.modalidad)}</p></div>
+      <div class="tender-side"><strong>${fmt(t.valor)}</strong><span class="muted">Cierra el ${esc(t.cierre_txt)}</span>
+      ${t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">Ver en SECOP ↗</a>` : ''}</div></article>`;
+  }
+  function apply() {
+    const sec = $('f-sector').value, dep = $('f-depto').value, days = +$('f-cierre').value, q = norm($('f-q').value);
+    const limit = days ? new Date(Date.now() + days * 864e5).toISOString().slice(0, 10) : null;
+    rows = all.filter(t => (!sec || t.sector === sec) && (!dep || t.depto === dep) && (!limit || t.cierre <= limit)
+      && (!q || norm(t.desc + ' ' + t.entidad).includes(q)));
+    if ($('f-orden').value === 'valor') rows.sort((a, b) => b.valor - a.valor);
+    else rows.sort((a, b) => a.cierre.localeCompare(b.cierre));
+    $('count').textContent = `${rows.length.toLocaleString('es-CO')} procesos`;
+    $('list').innerHTML = ''; shown = 0; more();
+  }
+  function more() {
+    $('list').insertAdjacentHTML('beforeend', rows.slice(shown, shown + PAGE).map(card).join(''));
+    shown += PAGE; $('more').hidden = shown >= rows.length;
+  }
+  fetch('data.json').then(r => r.json()).then(d => {
+    all = d.procesos; names = d.sectores; apply();
+  }).catch(() => { $('count').textContent = 'No se pudieron cargar los procesos.'; });
+  ['f-sector', 'f-depto', 'f-cierre', 'f-orden'].forEach(id => $(id).addEventListener('change', apply));
+  $('f-q').addEventListener('input', apply);
+  $('more').addEventListener('click', more);
+</script>
+{% endblock %}

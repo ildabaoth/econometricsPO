@@ -20,7 +20,7 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from econpo import articles, club, es, sources
+from econpo import articles, club, es, radar, sources
 
 ROOT = Path(__file__).resolve().parent
 SITE = ROOT / "site"
@@ -62,7 +62,7 @@ def make_env() -> Environment:
     return env
 
 
-def build_pages(env: Environment, infos: list[articles.Article]) -> int:
+def build_pages(env: Environment, infos: list[articles.Article]) -> tuple[int, list[str]]:
     today = dt.date.today()
     common = {
         "today": es.fecha(today).capitalize(),
@@ -121,7 +121,26 @@ def build_pages(env: Environment, infos: list[articles.Article]) -> int:
     page("planes.html", "planes/index.html", section="planes", planes=cfg["planes"],
          elegibilidad=cfg["elegibilidad"])
     n += 7 + len(eventos_prox) + len(foros["hilos"]) + len(socios["historias"])
-    return n
+
+    # Radar: real public data (tenders, credit, prices) + guides
+    guias = club.load("guias")["guias"]
+    for g in guias:
+        page("guia.html", f"radar/guias/{g['slug']}/index.html", section="radar", g=g,
+             otras=[o for o in guias if o is not g])
+    try:
+        r = radar.build(SITE / "radar")
+    except Exception:
+        traceback.print_exc()
+        page("radar_error.html", "radar/index.html", section="radar", guias=guias)
+        return n + 1 + len(guias), ["radar"]
+    page("radar.html", "radar/index.html", section="radar", r=r, guias=guias)
+    for s in r["sectores"]:
+        page("radar_sector.html", f"radar/{s['slug']}/index.html", section="radar", s=s,
+             actualizado=r["actualizado"], tasa_pyme=r["tasa_pyme"])
+    page("oportunidades.html", "radar/oportunidades/index.html", section="radar", sectores=radar.SECTORS,
+         deptos=r["deptos"], actualizado=r["actualizado"])
+    page("brief.html", "radar/brief/index.html", section="radar", b=r["brief"])
+    return n + 3 + len(r["sectores"]) + len(guias), []
 
 
 def main() -> int:
@@ -138,7 +157,8 @@ def main() -> int:
     infos, failed = build_infographics(args.only)
     if not args.only:
         shutil.copytree(ROOT / "static", SITE / "static", dirs_exist_ok=True)
-        pages = build_pages(make_env(), infos)
+        pages, failed_pages = build_pages(make_env(), infos)
+        failed += failed_pages
         print(f"\nBuilt {len(infos)} infographic(s) and {pages} page(s)"
               + (f", FAILED: {', '.join(failed)}" if failed else ""))
     if failed and args.allow_failures and infos:

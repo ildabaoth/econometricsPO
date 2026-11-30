@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ s.nombre }} · Radar · Grupo P{% endblock %}
+{% block description %}Licitaciones abiertas, costo del crédito y precios clave para empresas de {{ s.nombre|lower }}.{% endblock %}
+{% block content %}
+<section class="page-head">
+  <a class="back" href="../index.html">← Radar de negocios</a>
+  <div class="eyebrow">Radar sectorial · Actualizado el {{ actualizado }}</div>
+  <h1>{{ s.nombre }}</h1>
+  <p>{{ s.descripcion }}</p>
+</section>
+
+<div class="stat-row">
+  <a class="stat-tile" href="../oportunidades/index.html?sector={{ s.slug }}"><span class="big">{{ s.n_abiertas|num }}</span><span>licitaciones públicas abiertas en el sector · {{ s.n_semana|num }} cierran esta semana</span></a>
+  <div class="stat-tile"><span class="big">{{ s.valor_mediano }}</span><span>valor típico (mediana) de un proceso abierto</span></div>
+  <div class="stat-tile"><span class="big">{{ s.tasa or "—" }}</span><span>
+    {% if s.tasa %}crédito comercial para pymes del sector ({{ s.tasa_dif_txt }} puntos frente al promedio de las pymes, {{ tasa_pyme }}){% else %}sin datos suficientes de crédito para el sector{% endif %}</span></div>
+</div>
+
+<section class="block two-col">
+  <div>
+    <div class="block-head"><h2>Qué vigilar</h2></div>
+    <ul class="checks">{% for v in s.vigilar %}<li>{{ v }}</li>{% endfor %}</ul>
+    {% if s.deptos %}<p class="muted">Departamentos con más procesos abiertos: {{ s.deptos|join(", ") }}.</p>{% endif %}
+  </div>
+  <div>
+    <div class="block-head"><h2>Noticias del sector</h2></div>
+    <div class="notice">Aquí aparecerán los artículos de la redacción sobre {{ s.nombre|lower }}, con una línea sobre qué significan para una pyme. Requiere conectar el sistema de gestión de contenidos (fase posterior).</div>
+  </div>
+</section>
+
+{% if s.precios %}
+<section class="block">
+  <div class="block-head"><h2>Precios clave</h2></div>
+  <div class="price-grid">
+    {% for p in s.precios %}
+    <figure class="price">
+      <img src="../{{ p.chart }}" alt="{{ p.nombre }}" loading="lazy">
+      <figcaption><strong>{{ p.nombre }}: {{ p.valor }}</strong> {{ p.unidad }} · {{ p.fecha }}{% if p.cambio %} · <strong>{{ p.cambio }}</strong> en un año{% endif %}</figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="block">
+  <div class="block-head"><h2>Próximos cierres</h2><a class="link-arrow" href="../oportunidades/index.html?sector={{ s.slug }}">Ver las {{ s.n_abiertas|num }}</a></div>
+  {% if s.proximas %}
+  <div class="tender-list">{% for t in s.proximas %}{% include "_tender.html" %}{% endfor %}</div>
+  {% else %}<p class="muted">No hay procesos abiertos en este momento.</p>{% endif %}
+  <p class="fine">El sector de cada proceso se asigna según el código principal de producto (UNSPSC) que registra la entidad en SECOP II, por lo que algunos procesos pueden aparecer en un sector distinto al esperado.</p>
+</section>
+{% endblock %}

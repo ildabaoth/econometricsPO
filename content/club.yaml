@@ -8,6 +8,7 @@ pilares:
     lema: Información de su sector, automatizada
     descripcion: Infografías, dashboards y benchmarks que se actualizan solos con datos públicos y con los datos que aportan los socios.
     items:
+      - {texto: Radar de negocios y licitaciones abiertas, href: radar/index.html}
       - {texto: Infografías prácticas para pymes, href: infografias/index.html}
       - {texto: Barómetro trimestral de socios, href: barometro/index.html}
       - {texto: Benchmarking frente a su sector, href: benchmarking/index.html}

@@ -1,0 +1,108 @@
+# Practical guides. General information, marked as DRAFTS pending expert review on the site.
+
+guias:
+  - slug: venderle-al-estado-secop
+    titulo: "Cómo venderle al Estado: SECOP II paso a paso"
+    resumen: Qué necesita su empresa para participar en licitaciones públicas y por dónde empezar.
+    tiempo: 6 min
+    sectores: Todos
+    secciones:
+      - titulo: Qué es SECOP II
+        parrafos:
+          - SECOP II es la plataforma de Colombia Compra Eficiente donde las entidades públicas publican sus procesos de contratación y reciben ofertas. Registrarse como proveedor es gratuito.
+          - En el Radar de oportunidades puede ver los procesos abiertos por sector y región, con el enlace directo a cada uno.
+      - titulo: Pasos para participar
+        lista:
+          - "Registre a su empresa como proveedor en SECOP II: primero una cuenta de usuario y luego la cuenta de la empresa."
+          - "Identifique los códigos UNSPSC de lo que vende: es la clasificación que usan las entidades para describir lo que compran."
+          - "Inscríbase en el Registro Único de Proponentes (RUP) de su Cámara de Comercio. Se exige en la mayoría de los procesos, aunque no en los de mínima cuantía ni en algunos otros casos previstos en la ley."
+          - "Lea completo el pliego o la invitación: requisitos habilitantes (jurídicos, financieros y de experiencia), criterios de evaluación y cronograma."
+          - "Haga sus preguntas u observaciones dentro de los plazos del cronograma."
+          - "Presente la oferta en la plataforma antes de la hora de cierre, con la garantía de seriedad cuando se exija."
+      - titulo: Consejos para empezar
+        lista:
+          - "Empiece por los procesos de mínima cuantía: son más pequeños, tienen plazos cortos y en ellos suele ganar el precio más bajo entre las ofertas que cumplen."
+          - "Algunos procesos pueden limitarse a mipymes; mantenga actualizada la información sobre el tamaño de su empresa."
+          - "Prepare una carpeta con los documentos que se piden siempre (certificado de existencia, RUT, estados financieros, certificaciones de experiencia)."
+    fuentes:
+      - {nombre: Colombia Compra Eficiente, url: "https://www.colombiacompra.gov.co"}
+      - {nombre: SECOP II, url: "https://community.secop.gov.co"}
+
+  - slug: factoring-o-credito
+    titulo: "Factoring o crédito: cómo financiar las facturas por cobrar"
+    resumen: Dos formas de conseguir liquidez cuando sus clientes pagan a 60 o 90 días, y cómo comparar su costo real.
+    tiempo: 5 min
+    sectores: Todos
+    secciones:
+      - titulo: Cómo funciona el factoring
+        parrafos:
+          - Con el factoring, su empresa vende sus facturas por cobrar a una entidad que le adelanta el dinero con un descuento. Cuando el cliente paga, el dinero va a quien compró la factura.
+          - En Colombia, las facturas electrónicas que funcionan como título valor se registran y negocian a través de RADIAN, el registro de la DIAN. Para eso, la factura debe estar aceptada por el cliente, de forma expresa o tácita.
+      - titulo: Qué comparar
+        lista:
+          - "El costo total, no solo la tasa de descuento: sume comisiones, estudios y cobros por factura."
+          - "Si es con recurso o sin recurso: en el primero, su empresa responde si el cliente no paga."
+          - "El cupo por pagador: las plataformas limitan cuánto financian de un mismo cliente."
+          - "Frente al crédito: compare con la tasa del crédito comercial para pymes de su sector, que puede ver en el Radar."
+      - titulo: Alternativas
+        lista:
+          - "Crédito de capital de trabajo, a veces con garantía del Fondo Nacional de Garantías (FNG), que facilita el acceso a pymes sin suficientes garantías propias."
+          - "Líneas de redescuento de Bancóldex a través de bancos y otras entidades."
+          - "Negociar plazos de pago más cortos o descuentos por pronto pago con sus clientes."
+    fuentes:
+      - {nombre: DIAN (RADIAN), url: "https://www.dian.gov.co"}
+      - {nombre: Fondo Nacional de Garantías, url: "https://www.fng.gov.co"}
+      - {nombre: Bancóldex, url: "https://www.bancoldex.com"}
+
+  - slug: primera-exportacion
+    titulo: "Su primera exportación: lista de chequeo"
+    resumen: Lo que conviene tener resuelto antes de despachar el primer pedido al exterior.
+    tiempo: 6 min
+    sectores: Agro, manufactura, comercio
+    secciones:
+      - titulo: Antes de cotizar
+        lista:
+          - "Actualice su RUT ante la DIAN para incluir su calidad de exportador."
+          - "Identifique la subpartida arancelaria de su producto: de ella dependen los aranceles y requisitos en el destino."
+          - "Averigüe los requisitos del país de destino (registros sanitarios, etiquetado, certificaciones)."
+          - "Revise si existe un acuerdo comercial con ese país: con un certificado de origen el comprador puede pagar menos aranceles."
+      - titulo: Al cerrar el negocio
+        lista:
+          - "Acuerde el Incoterm (quién paga y asume el riesgo de cada tramo del transporte)."
+          - "Elija el medio de pago según la confianza con el cliente: anticipo, carta de crédito o cobranza documentaria."
+          - "Asegure la mercancía durante el transporte."
+      - titulo: Al despachar y cobrar
+        lista:
+          - "Tramite la declaración de exportación, directamente o con una agencia de aduanas."
+          - "Los pagos de exportaciones deben canalizarse a través del mercado cambiario (bancos o entidades autorizadas)."
+          - "Guarde todos los documentos: le servirán para la contabilidad y para futuros envíos."
+      - titulo: Apoyo disponible
+        parrafos:
+          - ProColombia ofrece asesoría gratuita a empresas que empiezan a exportar, información de mercados y ruedas de negocios internacionales.
+    fuentes:
+      - {nombre: ProColombia, url: "https://procolombia.co"}
+      - {nombre: DIAN, url: "https://www.dian.gov.co"}
+
+  - slug: autogeneracion-solar
+    titulo: "Autogeneración solar en su empresa: incentivos y trámites"
+    resumen: Cómo evaluar si le conviene producir su propia energía y qué beneficios tributarios existen.
+    tiempo: 5 min
+    sectores: Manufactura, comercio, agro
+    secciones:
+      - titulo: Cuándo conviene
+        parrafos:
+          - La autogeneración solar suele ser más rentable para empresas con alto consumo durante el día y espacio en techos o terrenos. El precio de la energía en bolsa, que puede seguir en el Radar de energía, ayuda a dimensionar el ahorro.
+      - titulo: Incentivos tributarios
+        parrafos:
+          - La Ley 1715 de 2014, modificada por la Ley 2099 de 2021, ofrece incentivos a las inversiones en fuentes no convencionales de energía. Entre ellos, una deducción especial en el impuesto de renta de parte de la inversión, la exclusión de IVA y la exención de aranceles sobre los equipos, y la depreciación acelerada.
+          - Para acceder a ellos, el proyecto debe contar con la certificación correspondiente de la UPME antes de adquirir los equipos.
+      - titulo: Pasos
+        lista:
+          - "Analice su consumo por horas con las facturas de los últimos 12 meses."
+          - "Pida al menos tres cotizaciones y compare compra directa, leasing o contratos de venta de energía."
+          - "Solicite la certificación de la UPME para los incentivos."
+          - "Radique la solicitud de conexión ante el operador de red de su zona."
+          - "Instale y certifique la instalación eléctrica según el RETIE."
+    fuentes:
+      - {nombre: UPME, url: "https://www.upme.gov.co"}
+      - {nombre: XM (precio de bolsa), url: "https://www.xm.com.co"}

@@ -35,6 +35,11 @@ re-renders just those infographic charts.
 |---|---|---|
 | `/` | Landing page | `templates/home.html` |
 | `/infografias/`, `/a/<slug>/` | Infographics (real data) | `econpo/articles.py` |
+| `/radar/` | Business radar hub (real data) | `econpo/radar.py` |
+| `/radar/<sector>/` | Sector pages: open tenders, SME credit cost, key prices | `content/radar.yaml` (sector ↔ UNSPSC/CIIU mapping) |
+| `/radar/oportunidades/` | Every open competitive SECOP II tender, filterable (`data.json`) | `econpo/radar.py` |
+| `/radar/brief/` | Weekly brief, written automatically from the data | `econpo/radar.py` |
+| `/radar/guias/<slug>/` | Practical guides (drafts for expert review) | `content/guias.yaml` |
 | `/barometro/` | Members' survey results (sample) | `content/club.yaml` → `barometro` |
 | `/benchmarking/` | "Your company vs. your sector" (sample) | `content/club.yaml` → `benchmark` |
 | `/foros/`, `/foros/<slug>/` | Forums and threads | `content/foros.yaml` |
@@ -53,6 +58,7 @@ To change sample content, edit the YAML files in `content/` and rebuild; no code
 | `econpo/style.py` | House chart style: 1600×1600 PNGs. Chart types: `hbar`, `lines`, `dumbbell` |
 | `econpo/articles.py` | One function per infographic: fetch, chart, and write copy from the numbers |
 | `econpo/club.py` | Loads the YAML content and draws the Barómetro charts |
+| `econpo/radar.py` | Radar: SECOP II tenders, credit by CIIU activity, XM electricity price, FRED commodity prices, weekly brief. If a source fails, the rest of the site still builds and Radar shows a notice |
 | `build.py` | Builds everything into `site/` |
 | `templates/`, `static/` | Jinja templates (`_cards.html` holds shared cards) and CSS |
 

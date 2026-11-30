@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ g.titulo }} · Guías · Grupo P{% endblock %}
+{% block description %}{{ g.resumen }}{% endblock %}
+{% block content %}
+<article class="article guide">
+  <a class="back" href="{{ root }}radar/index.html">← Radar de negocios</a>
+  <div class="eyebrow">Guía práctica · {{ g.tiempo }} de lectura · {{ g.sectores }}</div>
+  <h1>{{ g.titulo }}</h1>
+  <p class="deck">{{ g.resumen }}</p>
+  <div class="notice">Borrador para revisión de expertos. Es información general y no reemplaza la asesoría profesional; verifique siempre la norma vigente en las fuentes oficiales.</div>
+  {% for sec in g.secciones %}
+  <h2>{{ sec.titulo }}</h2>
+  {% for p in sec.parrafos or [] %}<p>{{ p }}</p>{% endfor %}
+  {% if sec.lista %}<ul class="checks">{% for i in sec.lista %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}
+  {% endfor %}
+  <div class="source-box">
+    <strong>Fuentes oficiales:</strong>
+    {% for f in g.fuentes %}<a href="{{ f.url }}" rel="noopener" target="_blank">{{ f.nombre }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
+  </div>
+  <div class="member-note"><strong>¿Tiene un caso concreto?</strong> Los socios pueden reservar una sesión con un experto. <a href="{{ root }}expertos/index.html">Horas con expertos</a></div>
+</article>
+{% if otras %}
+<section class="block">
+  <div class="block-head"><h2>Otras guías</h2></div>
+  <ul class="guide-list">{% for o in otras %}<li><a href="{{ root }}radar/guias/{{ o.slug }}/index.html"><strong>{{ o.titulo }}</strong><span class="muted">{{ o.resumen }}</span></a></li>{% endfor %}</ul>
+</section>
+{% endif %}
+{% endblock %}

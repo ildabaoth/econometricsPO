@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Brief de la semana · Radar · Grupo P{% endblock %}
+{% block content %}
+<article class="article">
+  <a class="back" href="../index.html">← Radar de negocios</a>
+  <div class="eyebrow">Brief semanal · {{ b.semana }}</div>
+  <h1>Lo que debe saber esta semana</h1>
+  <div class="notice">Borrador automático generado con datos públicos. En producción, un editor lo revisa, agrega contexto y lo envía por correo a los socios.</div>
+  <ol class="brief-full">
+    {% for i in b["items"] %}
+    <li>
+      <span class="pill">{{ i.tema }}</span>
+      <h2>{{ i.titulo }}</h2>
+      <p>{{ i.texto }}</p>
+      {% if i.link %}<a class="link-arrow" href="{{ root }}{{ i.link }}">Ver detalle</a>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+  <p class="fine">Fuentes: SECOP II y Superintendencia Financiera (datos.gov.co), XM, FMI vía FRED.</p>
+</article>
+{% endblock %}

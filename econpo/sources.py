@@ -91,6 +91,103 @@ def colombia_trm() -> pd.DataFrame:
     return df[["date", "value"]]
 
 
+CREDIT_URL = "https://www.datos.gov.co/resource/w9zh-vetq.json"
+SECOP_URL = "https://www.datos.gov.co/resource/p6dx-8zbt.json"
+
+# Competitive procurement types: open to any qualified supplier (excludes direct awards to individuals).
+SECOP_COMPETITIVE = [
+    "Mínima cuantía", "Selección Abreviada de Menor Cuantía", "Selección abreviada subasta inversa",
+    "Licitación pública", "Licitación pública Obra Publica", "Concurso de méritos abierto",
+    "Contratación régimen especial (con ofertas)", "Contratación Directa (con ofertas)",
+    "Seleccion Abreviada Menor Cuantia Sin Manifestacion Interes",
+]
+
+
+def secop_open_tenders(today: str, limit: int = 5000) -> pd.DataFrame:
+    """Open competitive public tenders (SECOP II) whose bid deadline is today or later."""
+    mods = ", ".join(f"'{m}'" for m in SECOP_COMPETITIVE)
+    rows = _get_json(SECOP_URL, {
+        "$select": "id_del_proceso, entidad, departamento_entidad, ciudad_entidad, descripci_n_del_procedimiento, "
+                   "precio_base, modalidad_de_contratacion, codigo_principal_de_categoria, urlproceso, "
+                   "fecha_de_publicacion_del, fecha_de_recepcion_de",
+        "$where": f"estado_del_procedimiento = 'Publicado' AND modalidad_de_contratacion in ({mods}) "
+                  f"AND fecha_de_recepcion_de >= '{today}T00:00:00'",
+        "$order": "fecha_de_recepcion_de",
+        "$limit": limit,
+    }, timeout=180)
+    df = pd.DataFrame(rows)
+    df["url"] = df["urlproceso"].map(lambda u: u.get("url") if isinstance(u, dict) else None)
+    df["valor"] = pd.to_numeric(df["precio_base"], errors="coerce").fillna(0)
+    df["publicado"] = pd.to_datetime(df["fecha_de_publicacion_del"])
+    df["cierre"] = pd.to_datetime(df["fecha_de_recepcion_de"])
+    df["segmento"] = df["codigo_principal_de_categoria"].str.slice(3, 5)  # 'V1.72141107' -> '72' (UNSPSC)
+    return df.drop(columns=["urlproceso", "precio_base", "fecha_de_publicacion_del", "fecha_de_recepcion_de"])
+
+
+def credit_rates_by_activity(start: str, sizes: tuple[str, ...] = ("Microempresa", "Pequeña empresa",
+                                                                   "Mediana empresa")) -> pd.DataFrame:
+    """Ordinary commercial credit to companies of the given sizes since `start`, by CIIU activity code.
+    Returns: ciiu (4 digits), amount, rate_x_amount (sum of rate*amount, to weight averages)."""
+    size_list = ", ".join(f"'{s}'" for s in sizes)
+    rows = _get_json(CREDIT_URL, {
+        "$select": "codigo_ciiu as ciiu, sum(montos_desembolsados) as amount, "
+                   "sum(tasa_efectiva_promedio * montos_desembolsados) as rate_x_amount",
+        "$where": f"fecha_corte >= '{start}' AND tipo_de_persona = 'Jurídica' "
+                  f"AND tipo_de_cr_dito = 'Comercial ordinario' AND tama_o_de_empresa in ({size_list})",
+        "$group": "ciiu",
+        "$limit": 5000,
+    }, timeout=300)
+    df = pd.DataFrame(rows)
+    df["amount"] = df["amount"].astype(float)
+    df["rate_x_amount"] = df["rate_x_amount"].astype(float)
+    return df
+
+
+def xm_daily(metric: str, start: str, end: str, entity: str = "Sistema") -> pd.Series:
+    """Daily metric from XM, the Colombian power market operator (API limited to 31 days per request)."""
+    out = {}
+    s, e = pd.Timestamp(start), pd.Timestamp(end)
+    while s <= e:
+        chunk_end = min(s + pd.Timedelta(days=30), e)
+        payload = _post_json("https://servapibi.xm.com.co/daily", {
+            "MetricId": metric, "StartDate": s.strftime("%Y-%m-%d"), "EndDate": chunk_end.strftime("%Y-%m-%d"),
+            "Entity": entity})
+        for item in payload.get("Items", []):
+            vals = [float(x["Value"]) for x in item["DailyEntities"] if x.get("Value") not in (None, "")]
+            if vals:
+                out[pd.Timestamp(item["Date"])] = vals[0]
+        s = chunk_end + pd.Timedelta(days=1)
+    return pd.Series(out).sort_index()
+
+
+def fred_monthly(series_id: str) -> pd.Series:
+    """Monthly series from FRED (St. Louis Fed) via the public CSV download; e.g. IMF commodity prices."""
+    key = hashlib.sha1(f"fred:{series_id}".encode()).hexdigest()
+    path = CACHE_DIR / f"{key}.csv"
+    if not (path.exists() and not REFRESH and time.time() - path.stat().st_mtime < CACHE_TTL_SECONDS):
+        r = _session.get("https://fred.stlouisfed.org/graph/fredgraph.csv", params={"id": series_id}, timeout=60)
+        r.raise_for_status()
+        CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        path.write_text(r.text, encoding="utf-8")
+    df = pd.read_csv(path)
+    s = pd.to_numeric(df.iloc[:, 1], errors="coerce")
+    s.index = pd.to_datetime(df.iloc[:, 0])
+    return s.dropna()
+
+
+def _post_json(url: str, body: dict, timeout: int = 60):
+    key = hashlib.sha1((url + json.dumps(body, sort_keys=True)).encode()).hexdigest()
+    path = CACHE_DIR / f"{key}.json"
+    if path.exists() and not REFRESH and time.time() - path.stat().st_mtime < CACHE_TTL_SECONDS:
+        return json.loads(path.read_text(encoding="utf-8"))
+    r = _session.post(url, json=body, timeout=timeout)
+    r.raise_for_status()
+    data = r.json()
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data), encoding="utf-8")
+    return data
+
+
 def colombia_credit_rates(start: str, credit_type: str = "Comercial ordinario") -> pd.DataFrame:
     """Monthly lending rate by borrower size: Superfinanciera loan-level data (datos.gov.co w9zh-vetq).
 

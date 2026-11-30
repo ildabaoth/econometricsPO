@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Radar de negocios · Grupo P{% endblock %}
+{% block description %}Licitaciones públicas abiertas, costo del crédito y precios clave por sector, actualizados automáticamente.{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="eyebrow">Pilar Tendencias · Radar de negocios · Fase 1</div>
+  <h1>Radar de negocios</h1>
+  <p>Lo que una pyme necesita saber de su sector: licitaciones públicas abiertas, cuánto cuesta el crédito y los precios que mueven su negocio. Todo con datos públicos, actualizado automáticamente.</p>
+  <p class="muted">Actualizado el {{ r.actualizado }} · Datos reales de SECOP II, Superintendencia Financiera, XM y FMI.</p>
+</section>
+
+<div class="stat-row">
+  <a class="stat-tile" href="oportunidades/index.html"><span class="big">{{ r.total_abiertas|num }}</span><span>licitaciones públicas abiertas para recibir ofertas</span></a>
+  <a class="stat-tile" href="oportunidades/index.html"><span class="big">{{ r.total_semana|num }}</span><span>cierran su recepción de ofertas en los próximos 7 días</span></a>
+  <div class="stat-tile"><span class="big">{{ r.tasa_pyme }}</span><span>tasa efectiva anual promedio del crédito comercial para pymes</span></div>
+</div>
+
+<section class="block two-col">
+  <div>
+    <div class="block-head"><h2>Brief de la semana</h2><a class="link-arrow" href="brief/index.html">Leer el brief</a></div>
+    <ul class="brief-list">
+      {% for i in r.brief["items"][:4] %}<li><span class="pill">{{ i.tema }}</span><strong>{{ i.titulo }}</strong></li>{% endfor %}
+    </ul>
+  </div>
+  <div>
+    <div class="block-head"><h2>Guías prácticas</h2></div>
+    <ul class="guide-list">
+      {% for g in guias %}<li><a href="guias/{{ g.slug }}/index.html"><strong>{{ g.titulo }}</strong><span class="muted">{{ g.resumen }}</span></a></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="block">
+  <div class="block-head"><h2>Su sector</h2><a class="link-arrow" href="oportunidades/index.html">Todas las licitaciones</a></div>
+  <div class="sector-grid">
+    {% for s in r.sectores %}
+    <a class="sector-card" href="{{ s.slug }}/index.html">
+      <h3>{{ s.nombre }}</h3>
+      <p class="muted">{{ s.descripcion }}</p>
+      <div class="sector-stats">
+        <div><strong>{{ s.n_abiertas|num }}</strong><span>licitaciones abiertas</span></div>
+        <div><strong>{{ s.tasa or "—" }}</strong><span>crédito pyme</span></div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
