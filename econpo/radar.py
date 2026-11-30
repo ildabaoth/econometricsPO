@@ -82,7 +82,9 @@ def build(out: Path, today: dt.date | None = None) -> dict:
 
     # --- public tenders
     t = src.secop_open_tenders(today.isoformat())
-    t = t[t.cierre >= pd.Timestamp.now()]  # drop processes whose deadline already passed earlier today
+    # Drop processes whose deadline already passed. SECOP times are Bogotá local; the build server may run on UTC.
+    now_bogota = pd.Timestamp.now(tz="America/Bogota").tz_localize(None)
+    t = t[t.cierre >= now_bogota]
     seg_map = _sector_of_segment()
     t["sector"] = t.segmento.map(lambda s: seg_map.get(s, OTHER)["slug"])
     t = t.sort_values("cierre")
