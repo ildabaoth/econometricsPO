@@ -18,23 +18,38 @@ eventos:
     ponentes:
       - {nombre: Laura Méndez, cargo: Economista jefe invitada}
       - {nombre: Andrés Quintero, cargo: Director de tesorería de un banco aliado}
-  - slug: desayuno-financiacion-bogota
-    titulo: "Desayuno de socios en Bogotá: cómo financiar el crecimiento de una pyme"
+  - slug: conversacion-lider-tasas-altas
+    titulo: "Conversación con un líder: cómo crecer en un año de tasas altas"
+    tipo: Virtual
+    fecha: 2026-12-15
+    hora: 6:00 p. m.
+    lugar: Transmisión en vivo
+    sectores: Todos los sectores
+    plan: Esencial
+    resumen: Una hora de conversación con el fundador de una empresa que pasó de pyme a grande, seguida de 30 minutos en los que solo los socios hacen preguntas.
+    agenda:
+      - "6:00 · Conversación: decisiones que marcaron el crecimiento"
+      - "6:45 · Financiar la expansión con el crédito caro"
+      - "7:00 · 30 minutos de preguntas de socios"
+    ponentes:
+      - {nombre: Ricardo Duarte, cargo: Fundador de una empresa de alimentos}
+  - slug: desayuno-panelistas-foro-lideres
+    titulo: "Desayuno de socios con los panelistas del foro de líderes empresariales"
     tipo: Presencial
     fecha: 2027-01-21
-    hora: 7:30 a. m.
+    hora: 7:00 a. m.
     lugar: Bogotá
     sectores: Todos los sectores
     plan: Empresarial
-    resumen: Bancos, fondos y plataformas de factoring explican sus productos para pymes, y tres socios cuentan su experiencia.
+    beneficio: true
+    resumen: Antes de un foro que la casa editorial ya organiza, los socios desayunan en mesas pequeñas con los presidentes de empresa que participan como panelistas, y luego tienen cupos preferentes en el foro.
     agenda:
-      - "7:30 · Desayuno y conexiones entre socios"
-      - "8:00 · Panel: crédito bancario, factoring y fondos de deuda"
-      - "8:45 · Casos de socios: qué funcionó y qué no"
-      - "9:30 · Reuniones uno a uno con los aliados financieros"
+      - "7:00 · Desayuno en mesas de 8 socios con un panelista en cada mesa"
+      - "8:15 · Ingreso preferente al foro"
+      - "8:30 · Foro de líderes empresariales (evento abierto)"
     ponentes:
-      - {nombre: Catalina Ríos, cargo: Gerente de banca pyme}
-      - {nombre: Felipe Arango, cargo: Fundador de una plataforma de factoring}
+      - {nombre: Panelistas del foro, cargo: Presidentes de grandes empresas del país}
+    nota: Beneficio sobre un evento existente. Los invitados de cada mesa se asignan según el sector de los socios.
   - slug: think-tank-transicion-energetica
     titulo: "Think tank: la transición energética vista desde las pymes"
     tipo: Think tank

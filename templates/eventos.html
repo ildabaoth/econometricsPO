@@ -3,10 +3,16 @@
 {% block title %}Eventos · Grupo P{% endblock %}
 {% block content %}
 <section class="page-head">
-  <div class="eyebrow">Eventos</div>
+  <div class="eyebrow">Pilar Eventos y networking</div>
   <h1>Agenda de socios</h1>
-  <p>Encuentros virtuales para entender la coyuntura, desayunos y ruedas de negocios en las principales ciudades, y think tanks cerrados por sector.</p>
+  <p>Beneficios para socios en los eventos que la casa editorial ya organiza, conversaciones virtuales con líderes y, en una segunda fase, encuentros propios del club.</p>
 </section>
+<section class="benefit-row" id="beneficios">
+  <div class="benefit"><span class="phase">Fase 1</span><h3>Desayuno previo con panelistas</h3><p>Antes de los foros existentes, mesas pequeñas de socios con los presidentes de empresa invitados.</p></div>
+  <div class="benefit"><span class="phase">Fase 1</span><h3>Cupos preferentes</h3><p>Ingreso y ubicación preferente en foros y mesas de líderes que ya se realizan.</p></div>
+  <div class="benefit"><span class="phase">Fase 1</span><h3>Líderes + 30 minutos de preguntas</h3><p>Conversaciones virtuales de una hora con 30 minutos de preguntas exclusivas para socios.</p></div>
+</section>
+<p class="fine">Los invitados se eligen según el sector y el tamaño de los socios, para que la conversación les sea útil.</p>
 <div class="filters" role="toolbar" aria-label="Filtrar por tipo">
   <button class="chip active" data-tipo="">Todos</button>
   {% for t in tipos %}<button class="chip" data-tipo="{{ t }}">{{ t }}</button>{% endfor %}
@@ -14,7 +20,7 @@
 <section class="event-list wide">{% for e in eventos %}{{ cards.event_card(e) }}{% endfor %}</section>
 <section class="block how-grid">
   <div><h3>Virtuales</h3><p>Incluidos en todos los planes. Las grabaciones quedan disponibles para los socios.</p></div>
-  <div><h3>Presenciales</h3><p>Cupos según el plan: Empresarial (2) y Aliado (6) por evento.</p></div>
+  <div><h3>Presenciales</h3><p>Cupos preferentes desde el plan Empresarial, sujetos a disponibilidad.</p></div>
   <div><h3>Think tanks</h3><p>Sesiones cerradas bajo la regla de Chatham House, con conclusiones públicas.</p></div>
 </section>
 <script>

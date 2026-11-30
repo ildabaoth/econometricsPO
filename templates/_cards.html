@@ -17,6 +17,7 @@
   <div>
     <div class="tags">{{ e.tipo }} · {{ e.lugar }}</div>
     <h3>{{ e.titulo }}</h3>
+    {% if e.beneficio %}<span class="pill pill-navy">Beneficio en evento existente</span>{% endif %}
     <p class="muted">{{ e.hora }} · {{ e.sectores }}</p>
   </div>
 </a>

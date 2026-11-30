@@ -9,6 +9,7 @@ empresas:
     descripcion: Diseña e instala sistemas solares para plantas industriales y centros comerciales en la región Caribe.
     ofrece: Estudios de autogeneración y mantenimiento de sistemas fotovoltaicos
     busca: Clientes industriales con alto consumo diurno
+    sello: true
   - slug: andes-logistica
     nombre: Andes Logística Integral
     sector: Comercio y retail
@@ -33,6 +34,7 @@ empresas:
     descripcion: Fabrica estructuras metálicas y piezas a la medida para la industria azucarera y de alimentos.
     ofrece: Corte láser, soldadura certificada y montaje
     busca: Proveedores de acero con entregas programadas
+    sello: true
   - slug: nodo-software
     nombre: Nodo Software
     sector: Tecnología y servicios
@@ -41,6 +43,7 @@ empresas:
     descripcion: Desarrolla software de facturación e inventarios para pymes de comercio.
     ofrece: Implementación de ERP para empresas de 20 a 200 empleados
     busca: Aliados comerciales en Centroamérica
+    sello: true
   - slug: servicios-petroleros-meta
     nombre: Servicios Petroleros del Meta
     sector: Petróleo y gas

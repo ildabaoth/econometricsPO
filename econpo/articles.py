@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from . import es
 from . import sources as src
 from . import style as st
 from .countries import LATAM_CODES, PEERS, WB_LAC, name
@@ -46,6 +47,58 @@ def _years_note(df: pd.DataFrame) -> str | None:
 
 def _with_names(df: pd.DataFrame) -> pd.DataFrame:
     return df.assign(pais=df.iso3.map(name))
+
+
+# ---------------------------------------------------------------- 0. Crédito para pymes
+SIZES = {"Gran empresa": "GRA", "Mediana empresa": "MED", "Pequeña empresa": "PEQ", "Microempresa": "MIC"}
+SIZE_NAMES = {"GRA": "Grande", "MED": "Mediana", "PEQ": "Pequeña", "MIC": "Micro"}
+
+
+def sme_credit(out: Path) -> Article:
+    df = src.colombia_credit_rates("2024-01-01")
+    df = df[df["size"].isin(SIZES)].assign(code=lambda x: x["size"].map(SIZES))
+    df["rx"] = df.rate * df.amount
+
+    def rolling(code: str) -> pd.Series:  # 3-month rate weighted by amount lent, smooths the small segments
+        d = df[df.code == code].set_index("month")
+        return (d.rx.rolling(3).sum() / d.amount.rolling(3).sum()).dropna()
+
+    series = {c: rolling(c) for c in ("GRA", "MIC", "MED", "PEQ")}
+    last = df.month.max()
+    win = df[df.month > last - pd.DateOffset(months=3)]
+    pyme = win[win.code.isin(["PEQ", "MED"])]
+    big = win[win.code == "GRA"]
+    pyme_rate = pyme.rx.sum() / pyme.amount.sum()
+    big_rate = big.rx.sum() / big.amount.sum()
+    gap = pyme_rate - big_rate
+    low_month = series["PEQ"].idxmin()
+    mes = f"{es.MESES[last.month - 1]} de {last.year}"
+    title = (f"Las pymes pagan {num(gap, 1)} puntos más que las grandes empresas por un crédito" if gap > 0.05
+             else "Las pymes y las grandes empresas pagan tasas similares por un crédito")
+    st.lines(title, "Tasa efectiva anual del crédito comercial ordinario, según el tamaño de la empresa "
+             "(promedio de 3 meses ponderado por monto)", series, out / "chart.png",
+             "Superfinanciera (datos.gov.co)", lambda v: pct(v), label_names=SIZE_NAMES, highlight="PEQ",
+             tick_fmt=lambda v: pct(v, 0))
+    return Article(
+        "costo-credito-pymes", title,
+        "Cuánto cuesta un crédito para una empresa según su tamaño, con los datos de todos los desembolsos "
+        "reportados a la Superintendencia Financiera.",
+        ["Colombia", "Pymes", "Financiación"],
+        [f"En los tres meses hasta {mes}, las pequeñas y medianas empresas pagaron en promedio "
+         f"<strong>{pct(pyme_rate)}</strong> efectivo anual por sus créditos comerciales ordinarios, frente a "
+         f"{pct(big_rate)} de las grandes empresas.",
+         (f"En términos prácticos: en un crédito de 100 millones de pesos a un año, esa diferencia equivale a "
+          f"cerca de <strong>{num(gap, 1)} millones de pesos</strong> más en intereses para una pyme. "
+          if gap > 0.05 else "")
+         + f"La tasa para las pequeñas empresas tocó su punto más bajo en {es.MESES[low_month.month - 1]} de "
+         f"{low_month.year} y desde entonces ha vuelto a subir.",
+         "Los datos vienen del reporte de tasas y desembolsos de los bancos a la Superintendencia Financiera, "
+         "publicado en datos.gov.co. Las tasas son promedios ponderados por el monto desembolsado; las de las "
+         "microempresas son más volátiles porque reciben pocos créditos de este tipo."],
+        [("Superintendencia Financiera de Colombia, vía datos.gov.co", "https://www.datos.gov.co/d/w9zh-vetq")],
+        df[["month", "size", "rate", "amount"]].rename(
+            columns={"month": "mes", "size": "tamano_empresa", "rate": "tasa_efectiva_anual",
+                     "amount": "monto_desembolsado_pesos"}))
 
 
 # ---------------------------------------------------------------- 1. Dólar / TRM
@@ -305,5 +358,5 @@ def homicides(out: Path) -> Article:
         _with_names(df))
 
 
-BUILDERS = [peso, inflation, growth_outlook, gdp_per_capita, unemployment, inequality, remittances,
+BUILDERS = [sme_credit, peso, inflation, growth_outlook, gdp_per_capita, unemployment, inequality, remittances,
             fuel_exports, homicides]

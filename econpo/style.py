@@ -12,6 +12,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.dates as mdates  # noqa: E402
 import matplotlib.ticker as mticker  # noqa: E402
 import matplotlib.transforms as mtransforms  # noqa: E402
 
@@ -28,6 +29,8 @@ REGION = "#05365B"      # Latin America aggregate / averages (Portafolio navy)
 SERIES = {
     "COL": HIGHLIGHT, "BRA": "#5B9BD5", "MEX": "#DB2023", "CHL": "#F0A202",
     "PER": "#7A5195", "ARG": "#8C6D46", "LCN": REGION, "OED": "#9AA5B1",
+    # company sizes (credit chart)
+    "PEQ": HIGHLIGHT, "MED": REGION, "MIC": "#5B9BD5", "GRA": "#9AA5B1",
 }
 
 SANS = ["Open Sans", "Noto Sans", "Segoe UI", "Arial", "DejaVu Sans"]
@@ -159,8 +162,23 @@ def lines(title, subtitle, series: dict, path, source, value_fmt, note=None, lab
     ax.grid(axis="x", visible=False)
     ax.spines["bottom"].set_color(INK)
     ax.tick_params(axis="x", colors=INK)
+    _date_axis(ax, series)
     ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: tick_fmt(v)))
     finish(fig, path, source, note)
+
+
+def _date_axis(ax, series: dict) -> None:
+    """Short date ranges (< 4 years): half-year ticks with Spanish labels, e.g. 'ene 2025'."""
+    idx = [s.index for s in series.values() if len(s)]
+    if not idx or not hasattr(idx[0], "to_pydatetime"):
+        return
+    start, end = min(i.min() for i in idx), max(i.max() for i in idx)
+    if (end - start).days >= 4 * 365:
+        return
+    meses = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+    ax.xaxis.set_major_locator(mdates.MonthLocator(bymonth=[1, 7]))
+    ax.xaxis.set_major_formatter(mticker.FuncFormatter(
+        lambda v, _: f"{meses[mdates.num2date(v).month - 1]} {mdates.num2date(v).year}"))
 
 
 def dumbbell(title, subtitle, labels, v0, v1, colors, path, source, value_fmt, label0, label1, note=None,

@@ -1,18 +1,60 @@
 {% extends "base.html" %}
 {% import "_cards.html" as cards with context %}
-{% block title %}Socios · Grupo P{% endblock %}
+{% block title %}Empresas P · Grupo P{% endblock %}
 {% block content %}
 <section class="page-head">
-  <div class="eyebrow">Socios</div>
-  <h1>Las empresas del club</h1>
-  <p>Historias de socios publicadas como contenido de socio, y un directorio para encontrar clientes, proveedores y aliados entre las empresas del club.</p>
+  <div class="eyebrow">Pilar Empresas P · Fase 3</div>
+  <h1>Empresas P</h1>
+  <p>Visibilidad y confianza para las empresas del club: historias de socio producidas de forma semiautomática, el Sello Grupo P y un directorio para hacer negocios entre socios.</p>
   <div class="notice">Prototipo: todas las empresas de esta página son ficticias.</div>
 </section>
+
 <section class="block">
   <div class="block-head"><h2>Historias de socios</h2></div>
   <div class="story-grid">{% for h in historias %}{{ cards.story_card(h) }}{% endfor %}</div>
   <p class="fine">Las historias de socios son contenido pagado incluido en el plan Aliado. Se señalan siempre como tal y están separadas del contenido editorial.</p>
 </section>
+
+<section class="block" id="como-se-publica">
+  <div class="block-head"><h2>Cómo se publica una historia</h2></div>
+  <ol class="steps">
+    <li><span class="step-n">1</span><div><h3>El socio llena un formulario</h3><p>Un logro reciente, una cifra y una cita de su gerente. Diez minutos.</p></div></li>
+    <li><span class="step-n">2</span><div><h3>El sistema arma el borrador</h3><p>Se genera un texto con el formato editorial de la casa y la etiqueta de contenido de socio.</p></div></li>
+    <li><span class="step-n">3</span><div><h3>Un editor lo revisa</h3><p>Verifica los datos, ajusta el texto y lo publica. Sin redactar desde cero.</p></div></li>
+  </ol>
+  <div class="draft-demo">
+    <form id="draft-form" class="join-form">
+      <h3>Pruebe el paso 1 y 2</h3>
+      <label>Empresa<input name="empresa" value="Textiles Montaña"></label>
+      <label>Ciudad<input name="ciudad" value="Medellín"></label>
+      <label>Logro reciente<input name="logro" value="empezó a producir ropa deportiva para una marca de Estados Unidos"></label>
+      <label>Cifra destacada<input name="cifra" value="duplicó sus exportaciones en 2026"></label>
+      <label>Cita del gerente<input name="cita" value="Producir cerca y con telas recicladas se volvió nuestra ventaja"></label>
+      <button class="btn" type="submit">Generar borrador</button>
+    </form>
+    <article class="draft-out" aria-live="polite">
+      <div class="sponsored-bar">Contenido de socio · Borrador para revisión editorial</div>
+      <h3 id="d-title"></h3>
+      <p id="d-lead" class="deck"></p>
+      <p id="d-body"></p>
+      <p class="fine">El borrador se genera en su navegador; no se envía ni se guarda.</p>
+    </article>
+  </div>
+</section>
+
+<section class="block" id="sello">
+  <div class="block-head"><h2>{{ sello.nombre }}</h2></div>
+  <div class="seal-layout">
+    <div class="seal" aria-hidden="true"><span class="seal-top">Empresa verificada</span><span class="seal-p">P</span><span class="seal-name">Grupo P · 2027</span></div>
+    <div>
+      <p>{{ sello.texto }}</p>
+      <h3>Criterios</h3>
+      <ul class="checks">{% for c in sello.criterios %}<li>{{ c }}</li>{% endfor %}</ul>
+      <p class="fine">{{ sello.nota }} Incluido desde el plan Empresarial.</p>
+    </div>
+  </div>
+</section>
+
 <section class="block" id="directorio">
   <div class="block-head"><h2>Directorio de socios</h2></div>
   <div class="filters" role="toolbar" aria-label="Filtrar por sector">
@@ -23,6 +65,7 @@
     {% for c in empresas %}
     <div class="company" data-sector="{{ c.sector }}">
       <div class="company-head"><div class="avatar square">{{ c.nombre[0] }}</div><div><h3>{{ c.nombre }}</h3><span class="muted">{{ c.sector }} · {{ c.ciudad }} · {{ c.tamano }}</span></div></div>
+      {% if c.sello %}<span class="seal-badge">✓ Sello Grupo P</span>{% endif %}
       <p>{{ c.descripcion }}</p>
       <dl class="offer">
         <dt>Ofrece</dt><dd>{{ c.ofrece }}</dd>
@@ -44,5 +87,21 @@
   document.querySelectorAll('.proto-action').forEach(b => b.addEventListener('click', () => {
     b.nextElementSibling.hidden = false;
   }));
+
+  // Step 2 demo: a fixed editorial template filled from the form.
+  const form = document.getElementById('draft-form');
+  const clean = s => s.trim().replace(/\.$/, '');
+  function draft() {
+    const f = Object.fromEntries(new FormData(form));
+    const empresa = clean(f.empresa) || 'La empresa', ciudad = clean(f.ciudad), logro = clean(f.logro);
+    const cifra = clean(f.cifra), cita = clean(f.cita);
+    document.getElementById('d-title').textContent = `${empresa}${ciudad ? ', de ' + ciudad : ''}: ${logro}`;
+    document.getElementById('d-lead').textContent = cifra ? `La empresa ${cifra}.` : '';
+    document.getElementById('d-body').textContent =
+      `${empresa} ${logro}.` + (cita ? ` «${cita}», explica su gerente.` : '') +
+      ' Es socia de Grupo P y busca nuevos clientes y aliados en el directorio del club.';
+  }
+  form.addEventListener('submit', e => { e.preventDefault(); draft(); });
+  draft();
 </script>
 {% endblock %}

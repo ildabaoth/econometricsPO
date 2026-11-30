@@ -23,10 +23,10 @@
       <a class="logo" href="{{ root }}index.html" aria-label="Grupo P, inicio"><span class="logo-word">Grupo</span><span class="logo-p">P</span></a>
       <a class="btn btn-small masthead-cta" href="{{ root }}planes/index.html">Únete</a>
     </div>
-    {% set nav = [("inicio", "index.html", "Inicio"), ("infografias", "infografias/index.html", "Infografías"),
+    {% set nav = [("inicio", "index.html", "Inicio"), ("infografias", "infografias/index.html", "Tendencias"),
                   ("barometro", "barometro/index.html", "Barómetro"), ("benchmarking", "benchmarking/index.html", "Benchmarking"),
                   ("foros", "foros/index.html", "Foros"), ("eventos", "eventos/index.html", "Eventos"),
-                  ("socios", "socios/index.html", "Socios"), ("expertos", "expertos/index.html", "Expertos"),
+                  ("socios", "socios/index.html", "Empresas P"), ("expertos", "expertos/index.html", "Expertos"),
                   ("planes", "planes/index.html", "Planes")] %}
     <nav class="sections" aria-label="Secciones">
       <div class="wrap">
@@ -48,14 +48,14 @@
       <div>
         <h3>El club</h3>
         <ul>
+          <li><a href="{{ root }}eventos/index.html">Eventos y networking</a></li>
           <li><a href="{{ root }}foros/index.html">Foros</a></li>
-          <li><a href="{{ root }}eventos/index.html">Eventos</a></li>
-          <li><a href="{{ root }}socios/index.html">Socios</a></li>
+          <li><a href="{{ root }}socios/index.html">Empresas P</a></li>
           <li><a href="{{ root }}planes/index.html">Planes</a></li>
         </ul>
       </div>
       <div>
-        <h3>Datos</h3>
+        <h3>Tendencias</h3>
         <ul>
           <li><a href="{{ root }}infografias/index.html">Infografías</a></li>
           <li><a href="{{ root }}barometro/index.html">Barómetro</a></li>

@@ -33,12 +33,12 @@ hilos:
         empresa: Nodo Software
         cargo: Gerente general
         fecha: 2026-11-28
-        texto: Ojo con la concentración. Nosotros dependíamos de dos pagadores y la plataforma limitó el cupo. Valdría la pena pedir este tema para el desayuno de financiación de enero.
+        texto: Ojo con la concentración. Nosotros dependíamos de dos pagadores y la plataforma limitó el cupo. Valdría la pena que un experto del club hablara de esto.
       - autor: Equipo Grupo P
         empresa: Moderación
         cargo: Moderador
         fecha: 2026-11-28
-        texto: Buena idea. Lo incluimos en la agenda del desayuno del 21 de enero en Bogotá, con una plataforma de factoring en el panel.
+        texto: Buena idea. Abrimos horas adicionales con el experto en financiación del club para revisar casos de factoring, y en la infografía sobre el costo del crédito para pymes pueden ver cómo han cambiado las tasas.
   - slug: certificaciones-exportar-eeuu
     categoria: exportaciones
     titulo: "Primer envío a EE. UU.: ¿qué certificaciones les pidieron?"

@@ -5,8 +5,12 @@
 <section class="page-head">
   <div class="eyebrow">Planes</div>
   <h1>Elija cómo participar</h1>
-  <p>Tres planes según el tamaño de su empresa y lo que busca del club. Todos incluyen las infografías, los foros y los eventos virtuales.</p>
+  <p>Tres planes según el tamaño de su empresa y lo que busca del club. Todos incluyen las infografías, el brief semanal y las conversaciones virtuales con líderes.</p>
 </section>
+<div class="eligibility">
+  <div><h3>{{ elegibilidad.titulo }}</h3><p>{{ elegibilidad.texto }}</p></div>
+  <div class="elig-big"><strong>Grandes empresas</strong><p>{{ elegibilidad.grandes }}</p></div>
+</div>
 <div class="plan-grid">{% for p in planes %}{{ cards.plan_card(p) }}{% endfor %}</div>
 <section class="block founders">
   <div><h3>Socios fundadores</h3><p>Las primeras 30 empresas tendrán condiciones especiales durante el primer año a cambio de ayudarnos a definir el club con su opinión.</p></div>
@@ -21,7 +25,8 @@
       <option>Petróleo y gas</option><option>Energía y renovables</option><option>Comercio y retail</option>
       <option>Agroindustria</option><option>Manufactura</option><option>Tecnología y servicios</option><option>Otro</option>
     </select></label>
-    <label>Número de empleados<select name="empleados"><option>1 a 10</option><option>11 a 50</option><option>51 a 200</option><option>Más de 200</option></select></label>
+    <label>Tamaño de la empresa (por ingresos)<select name="tamano" id="size-select"><option>Microempresa</option><option>Pequeña empresa</option><option>Mediana empresa</option><option>Gran empresa</option></select></label>
+    <p class="notice size-note" hidden>{{ elegibilidad.grandes }} En la versión final, esta solicitud se enviaría al equipo comercial.</p>
     <label>Plan de interés<select name="plan" id="plan-select">{% for p in planes %}<option>{{ p.nombre }}</option>{% endfor %}</select></label>
     <button class="btn" type="submit">Enviar solicitud</button>
     <p class="fine proto-msg" hidden>Prototipo: la solicitud no se envió. En la versión final llegará al equipo comercial de Grupo P.</p>
@@ -30,5 +35,9 @@
 <script>
   const plan = new URLSearchParams(location.search).get('plan');
   if (plan) document.getElementById('plan-select').value = plan;
+  const size = document.getElementById('size-select');
+  size.addEventListener('change', () => {
+    document.querySelector('.size-note').hidden = size.value !== 'Gran empresa';
+  });
 </script>
 {% endblock %}

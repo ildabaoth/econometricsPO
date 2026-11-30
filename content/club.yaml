@@ -1,35 +1,92 @@
-# Plans, experts, Barómetro and benchmarking demo. Barómetro and benchmark figures are ILLUSTRATIVE.
+# Plans, pillars, roadmap, experts, Barómetro and benchmarking demo.
+# Barómetro and benchmark figures are ILLUSTRATIVE.
+
+# The three pillars defined in the 30 Nov 2026 workshop. `fase` marks the proposed rollout order.
+pilares:
+  - nombre: Tendencias
+    fase: 1
+    lema: Información de su sector, automatizada
+    descripcion: Infografías, dashboards y benchmarks que se actualizan solos con datos públicos y con los datos que aportan los socios.
+    items:
+      - {texto: Infografías prácticas para pymes, href: infografias/index.html}
+      - {texto: Barómetro trimestral de socios, href: barometro/index.html}
+      - {texto: Benchmarking frente a su sector, href: benchmarking/index.html}
+  - nombre: Eventos y networking
+    fase: 2
+    lema: Sentarse a la mesa con quienes mueven la economía
+    descripcion: Acceso preferente a los eventos que ya organiza la casa editorial, más encuentros propios del club.
+    items:
+      - {texto: Beneficios en eventos existentes, href: eventos/index.html#beneficios}
+      - {texto: Foros por sector, href: foros/index.html}
+      - {texto: Horas con expertos, href: expertos/index.html}
+  - nombre: Empresas P
+    fase: 3
+    lema: Visibilidad y confianza para su empresa
+    descripcion: Historias de socio producidas de forma semiautomática, el Sello Grupo P y un directorio para hacer negocios.
+    items:
+      - {texto: Historias de socio, href: socios/index.html}
+      - {texto: Sello Grupo P, href: socios/index.html#sello}
+      - {texto: Directorio de socios, href: socios/index.html#directorio}
+
+ruta:
+  - fase: "Antes de lanzar"
+    titulo: Conocer a las empresas
+    texto: Entrevistas con 15 a 20 empresas para definir el segmento, sus necesidades del día a día y cuánto pagarían. Modelo financiero con el volumen de membresías necesario.
+  - fase: "Fase 1 · piloto"
+    titulo: Tendencias + eventos existentes
+    texto: Contenidos automatizados (infografías, brief semanal, Barómetro) y acceso de los socios a los eventos que ya se organizan. Bajo costo adicional.
+  - fase: "Fase 2"
+    titulo: Comunidad y networking propio
+    texto: Foros por sector, ruedas de negocios y horas con expertos, si el piloto confirma la demanda.
+  - fase: "Fase 3"
+    titulo: Empresas P
+    texto: Historias de socio semiautomáticas, Sello Grupo P y columnas de opinión.
+
+elegibilidad:
+  titulo: ¿Quién puede ser socio?
+  texto: Micro, pequeñas y medianas empresas, según la clasificación oficial por ingresos (Decreto 957 de 2019). Criterio propuesto, por definir con el equipo.
+  grandes: Las grandes empresas no entran por la membresía. Para ellas hay soluciones de patrocinio y publicidad con el equipo comercial.
+
+sello:
+  nombre: Sello Grupo P
+  texto: Un distintivo para la web, las propuestas comerciales y la puerta del negocio, que indica que la empresa fue verificada por el club.
+  criterios:
+    - Empresa legalmente constituida, con registro mercantil vigente
+    - Al menos dos años de operación
+    - Referencias de clientes o proveedores
+    - Cumplimiento de las reglas del club
+  nota: Criterios propuestos para discusión.
 
 planes:
   - nombre: Esencial
-    para: Pequeñas empresas que quieren información y comunidad
+    para: Microempresas y pequeñas empresas que quieren información y comunidad
     destacado: false
     incluye:
-      - Infografías y brief semanal de economía
-      - Foros por sector y por tema
-      - Eventos virtuales
+      - Infografías prácticas y brief semanal
       - Resultados generales del Barómetro
+      - Conversaciones virtuales con líderes y 30 minutos de preguntas de socios
+      - Foros por sector y por tema
       - Perfil en el directorio de socios
   - nombre: Empresarial
-    para: Medianas empresas que quieren compararse y conectar
+    para: Pequeñas y medianas empresas que quieren compararse y conectar
     destacado: true
     incluye:
       - Todo lo del plan Esencial
       - Benchmarking trimestral de su empresa frente a su sector
-      - 2 cupos en cada evento presencial
-      - 4 infografías personalizadas al año
+      - Cupos preferentes en eventos de la casa editorial
+      - Desayunos previos con los panelistas
+      - Sello Grupo P de empresa verificada
       - 2 sesiones al año con expertos
-      - Ruedas de negocios
   - nombre: Aliado
-    para: Empresas que quieren visibilidad y liderazgo en su sector
+    para: Medianas empresas que quieren visibilidad y liderazgo en su sector
     destacado: false
     incluye:
       - Todo lo del plan Empresarial
       - 2 historias de socio al año, marcadas como contenido de socio
       - Columna de opinión (sujeta a revisión editorial)
       - Participación en think tanks
-      - 12 infografías personalizadas al año
-      - Opción de patrocinar eventos
+      - Infografías personalizadas con sus datos
+      - Ruedas de negocios
 
 expertos:
   - tema: Tributario

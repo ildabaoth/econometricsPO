@@ -22,21 +22,36 @@
 </section>
 
 <section class="block">
-  <div class="block-head"><h2>Lo que recibe como socio</h2></div>
-  <div class="benefits">
-    <a class="benefit" href="infografias/index.html"><span class="b-ico">📊</span><h3>Infografías de su sector</h3><p>Gráficos claros con datos públicos, listos para presentaciones y redes.</p></a>
-    <a class="benefit" href="barometro/index.html"><span class="b-ico">🧭</span><h3>Barómetro trimestral</h3><p>Lo que piensan y planean cientos de empresas como la suya.</p></a>
-    <a class="benefit" href="benchmarking/index.html"><span class="b-ico">📐</span><h3>Benchmarking</h3><p>Compare sus indicadores con los de su sector, de forma anónima.</p></a>
-    <a class="benefit" href="foros/index.html"><span class="b-ico">💬</span><h3>Foros por sector</h3><p>Resuelva dudas con pares que enfrentan los mismos retos.</p></a>
-    <a class="benefit" href="eventos/index.html"><span class="b-ico">🎤</span><h3>Eventos y think tanks</h3><p>Encuentros virtuales y presenciales, ruedas de negocios y mesas de trabajo.</p></a>
-    <a class="benefit" href="socios/index.html"><span class="b-ico">📰</span><h3>Visibilidad</h3><p>Historias de su empresa, publicadas y señaladas como contenido de socio.</p></a>
-    <a class="benefit" href="socios/index.html#directorio"><span class="b-ico">🤝</span><h3>Conexiones de negocio</h3><p>Un directorio de socios con lo que cada empresa ofrece y busca.</p></a>
-    <a class="benefit" href="expertos/index.html"><span class="b-ico">🧑‍💼</span><h3>Horas con expertos</h3><p>Asesoría tributaria, laboral, financiera y de comercio exterior.</p></a>
+  <div class="block-head"><h2>Tres pilares</h2></div>
+  <div class="pillars">
+    {% for p in pilares %}
+    <div class="pillar">
+      <div class="pillar-top"><span class="phase">Fase {{ p.fase }}{% if p.fase == 1 %} · piloto{% endif %}</span></div>
+      <h3>{{ p.nombre }}</h3>
+      <p class="pillar-lema">{{ p.lema }}</p>
+      <p>{{ p.descripcion }}</p>
+      <ul class="pillar-links">{% for i in p["items"] %}<li><a href="{{ i.href }}">{{ i.texto }}</a></li>{% endfor %}</ul>
+    </div>
+    {% endfor %}
   </div>
 </section>
 
 <section class="block">
-  <div class="block-head"><h2>Infografías recientes</h2><a class="link-arrow" href="infografias/index.html">Todas las infografías</a></div>
+  <div class="block-head"><h2>Cómo empieza el club</h2></div>
+  <ol class="roadmap">
+    {% for r in ruta %}
+    <li{% if loop.index == 2 %} class="current"{% endif %}>
+      <span class="phase">{{ r.fase }}</span>
+      <h3>{{ r.titulo }}</h3>
+      <p>{{ r.texto }}</p>
+    </li>
+    {% endfor %}
+  </ol>
+  <p class="fine">Propuesta de secuencia a partir del taller de definiciones del 30 de noviembre de 2026: empezar con un pilar, con esfuerzo controlado y alto grado de automatización.</p>
+</section>
+
+<section class="block">
+  <div class="block-head"><h2>Tendencias recientes</h2><a class="link-arrow" href="infografias/index.html">Todas las infografías</a></div>
   <div class="grid">{% for a in infos %}{{ cards.info_card(a) }}{% endfor %}</div>
 </section>
 
@@ -52,7 +67,7 @@
 </section>
 
 <section class="block">
-  <div class="block-head"><h2>Historias de socios</h2><a class="link-arrow" href="socios/index.html">Más historias</a></div>
+  <div class="block-head"><h2>Empresas P</h2><a class="link-arrow" href="socios/index.html">Más historias</a></div>
   <div class="story-grid">{% for h in historias %}{{ cards.story_card(h) }}{% endfor %}</div>
 </section>
 

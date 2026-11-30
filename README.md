@@ -7,6 +7,12 @@ member stories, a member directory, expert office hours and membership plans.
 The site is in Spanish (Colombian number format: `3.498,46`, `5,1%`; helpers in `econpo/es.py`), with a look
 modelled on portafolio.co: teal/navy palette, Noto Serif headlines, Open Sans text.
 
+The site follows the three pillars from the 30 Nov 2026 definitions workshop, with a phased rollout:
+**Tendencias** (phase 1 pilot: automated infographics, Barómetro, benchmarking), **Eventos y networking**
+(member benefits on existing events first, then forums and experts) and **Empresas P** (semi-automated member
+stories, the Sello Grupo P and the directory). Pillars, roadmap, eligibility and seal criteria live in
+`content/club.yaml`.
+
 **What is real and what is not:** the infographics use real public data (World Bank, IMF, datos.gov.co) and
 refresh weekly. Everything else (companies, people, events, forum threads, Barómetro and benchmark figures)
 is fictitious sample content, and every page says so.
@@ -43,7 +49,7 @@ To change sample content, edit the YAML files in `content/` and rebuild; no code
 
 | Path | Role |
 |---|---|
-| `econpo/sources.py` | Fetchers with on-disk cache: World Bank WDI, IMF WEO (DataMapper), datos.gov.co |
+| `econpo/sources.py` | Fetchers with on-disk cache: World Bank WDI, IMF WEO (DataMapper), datos.gov.co (exchange rate; Superfinanciera lending rates by company size, aggregated server-side, ~3 min) |
 | `econpo/style.py` | House chart style: 1600×1600 PNGs. Chart types: `hbar`, `lines`, `dumbbell` |
 | `econpo/articles.py` | One function per infographic: fetch, chart, and write copy from the numbers |
 | `econpo/club.py` | Loads the YAML content and draws the Barómetro charts |

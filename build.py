@@ -98,7 +98,7 @@ def build_pages(env: Environment, infos: list[articles.Article]) -> int:
 
     page("home.html", "index.html", section="inicio", infos=infos[:3], eventos=eventos_prox[:3],
          hilos=foros["hilos"][:4], historias=socios["historias"][:3], planes=cfg["planes"],
-         barometro=cfg["barometro"], charts=charts)
+         barometro=cfg["barometro"], charts=charts, pilares=cfg["pilares"], ruta=cfg["ruta"])
     page("barometro.html", "barometro/index.html", section="barometro", b=cfg["barometro"], charts=charts)
     page("benchmarking.html", "benchmarking/index.html", section="benchmarking", bm=cfg["benchmark"], rows=bench)
     page("eventos.html", "eventos/index.html", section="eventos", eventos=eventos_prox,
@@ -112,12 +112,14 @@ def build_pages(env: Environment, infos: list[articles.Article]) -> int:
     for t in foros["hilos"]:
         page("hilo.html", f"foros/{t['slug']}/index.html", section="foros", t=t)
     page("socios.html", "socios/index.html", section="socios", historias=socios["historias"],
-         empresas=socios["empresas"], sectores=sorted({e["sector"] for e in socios["empresas"]}))
+         empresas=socios["empresas"], sectores=sorted({e["sector"] for e in socios["empresas"]}),
+         sello=cfg["sello"])
     for h in socios["historias"]:
         page("historia.html", f"socios/{h['slug']}/index.html", section="socios", h=h,
              otras=[x for x in socios["historias"] if x is not h])
     page("expertos.html", "expertos/index.html", section="expertos", expertos=cfg["expertos"])
-    page("planes.html", "planes/index.html", section="planes", planes=cfg["planes"])
+    page("planes.html", "planes/index.html", section="planes", planes=cfg["planes"],
+         elegibilidad=cfg["elegibilidad"])
     n += 7 + len(eventos_prox) + len(foros["hilos"]) + len(socios["historias"])
     return n
 

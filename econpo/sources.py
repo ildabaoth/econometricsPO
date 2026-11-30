@@ -22,14 +22,14 @@ REFRESH = False  # set by build.py --refresh
 _session = requests.Session()  # keep default UA: imf.org rejects unknown custom agents
 
 
-def _get_json(url: str, params: dict | None = None):
+def _get_json(url: str, params: dict | None = None, timeout: int = 60):
     key = hashlib.sha1((url + json.dumps(params or {}, sort_keys=True)).encode()).hexdigest()
     path = CACHE_DIR / f"{key}.json"
     if path.exists() and not REFRESH and time.time() - path.stat().st_mtime < CACHE_TTL_SECONDS:
         return json.loads(path.read_text(encoding="utf-8"))
     for attempt in range(3):
         try:
-            r = _session.get(url, params=params, timeout=60)
+            r = _session.get(url, params=params, timeout=timeout)
             r.raise_for_status()
             data = r.json()
             break
@@ -89,3 +89,30 @@ def colombia_trm() -> pd.DataFrame:
     df["date"] = pd.to_datetime(df["vigenciadesde"]).dt.tz_localize(None)
     df["value"] = df["valor"].astype(float)
     return df[["date", "value"]]
+
+
+def colombia_credit_rates(start: str, credit_type: str = "Comercial ordinario") -> pd.DataFrame:
+    """Monthly lending rate by borrower size: Superfinanciera loan-level data (datos.gov.co w9zh-vetq).
+
+    Rate = average effective annual rate weighted by amount disbursed, companies only (personas jurídicas).
+    Returns: month, size, rate, amount (pesos).
+    """
+    rows = _get_json(
+        "https://www.datos.gov.co/resource/w9zh-vetq.json",
+        {
+            "$select": "date_trunc_ym(fecha_corte) as mes, tama_o_de_empresa as size, "
+                       "sum(montos_desembolsados) as amount, "
+                       "sum(tasa_efectiva_promedio * montos_desembolsados) as rate_x_amount",
+            "$where": f"fecha_corte >= '{start}' AND tipo_de_persona = 'Jurídica' "
+                      f"AND tipo_de_cr_dito = '{credit_type}'",
+            "$group": "mes, size",
+            "$order": "mes",
+            "$limit": 5000,
+        },
+        timeout=300,  # server-side aggregation over millions of rows
+    )
+    df = pd.DataFrame(rows)
+    df["month"] = pd.to_datetime(df["mes"]).dt.tz_localize(None)
+    df["amount"] = df["amount"].astype(float)
+    df["rate"] = df["rate_x_amount"].astype(float) / df["amount"]
+    return df[["month", "size", "rate", "amount"]].sort_values(["size", "month"])
