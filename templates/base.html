@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}EconometricsPO{% endblock %}</title>
+  <meta name="description" content="{% block description %}Data-driven charts on Colombia and Latin America, built from public sources.{% endblock %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ root }}static/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="{{ root }}index.html">Econometrics<span>PO</span></a>
+      <nav><a href="{{ root }}index.html">Charts</a><a href="{{ root }}index.html#sources">Data sources</a></nav>
+    </div>
+  </header>
+  <main class="wrap">{% block content %}{% endblock %}</main>
+  <footer class="site-footer">
+    <div class="wrap" id="sources">
+      <h3>Data sources</h3>
+      <p>Every chart is generated from public data: the World Bank's World Development Indicators, the IMF's World
+        Economic Outlook, and Colombia's open-data portal (datos.gov.co). Each article links its sources and offers
+        the underlying data as CSV.</p>
+    </div>
+  </footer>
+</body>
+</html>

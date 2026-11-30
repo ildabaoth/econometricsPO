@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ a.title }} · EconometricsPO{% endblock %}
+{% block description %}{{ a.deck }}{% endblock %}
+{% block content %}
+<article class="article">
+  <div class="tags">{{ a.tags|join(' · ') }}</div>
+  <h1>{{ a.title }}</h1>
+  <p class="deck">{{ a.deck }}</p>
+  <p class="meta">Updated {{ a.updated }}</p>
+  <figure>
+    <img src="{{ a.chart }}" alt="{{ a.title }}">
+  </figure>
+  <div class="body">
+    {% for p in a.body %}<p>{{ p|safe }}</p>{% endfor %}
+  </div>
+  <div class="source-box">
+    <strong>Sources:</strong>
+    {% for name, url in a.sources %}<a href="{{ url }}" rel="noopener">{{ name }}</a>{% if not loop.last %}; {% endif %}{% endfor %}
+    <div class="downloads"><a href="data.csv" download>Download data (CSV)</a><a href="{{ a.chart }}" download>Download chart (PNG)</a></div>
+  </div>
+</article>
+{% if more %}
+<section class="more">
+  <h2>More charts</h2>
+  <div class="grid">
+    {% for m in more %}
+    <a class="card" href="{{ root }}a/{{ m.slug }}/index.html">
+      <img src="{{ root }}a/{{ m.slug }}/{{ m.chart }}" alt="{{ m.title }}" loading="lazy">
+      <div class="card-body"><div class="tags">{{ m.tags|join(' · ') }}</div><h2>{{ m.title }}</h2></div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,57 @@
+name: Build and deploy site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 11 * * 1"   # Mondays 11:00 UTC (06:00 Bogotá): refresh all data
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install fonts and dependencies
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-liberation
+          pip install -r requirements.txt
+
+      # Keep API responses between runs so a temporarily unavailable source falls back to its last good data
+      - uses: actions/cache@v4
+        with:
+          path: data/cache
+          key: data-${{ github.run_id }}
+          restore-keys: data-
+
+      - name: Build site with fresh data
+        run: python build.py --refresh --allow-failures
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

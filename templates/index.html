@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Colombia and Latin America, in charts</h1>
+  <p>Short, data-driven reads built entirely from public sources.</p>
+</section>
+<div class="filters" role="toolbar" aria-label="Filter by topic">
+  <button class="chip active" data-tag="">All</button>
+  {% for t in tags %}<button class="chip" data-tag="{{ t }}">{{ t }}</button>{% endfor %}
+</div>
+<section class="grid">
+  {% for a in articles %}
+  <a class="card" href="a/{{ a.slug }}/index.html" data-tags="{{ a.tags|join('|') }}">
+    <img src="a/{{ a.slug }}/{{ a.chart }}" alt="{{ a.title }}" loading="lazy">
+    <div class="card-body">
+      <div class="tags">{{ a.tags|join(' · ') }}</div>
+      <h2>{{ a.title }}</h2>
+      <p>{{ a.deck }}</p>
+    </div>
+  </a>
+  {% endfor %}
+</section>
+<script>
+  document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.chip').forEach(x => x.classList.toggle('active', x === b));
+    const t = b.dataset.tag;
+    document.querySelectorAll('.card').forEach(c => {
+      c.hidden = t && !c.dataset.tags.split('|').includes(t);
+    });
+  }));
+</script>
+{% endblock %}
